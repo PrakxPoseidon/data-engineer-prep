@@ -1,0 +1,26 @@
+.sfGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(325px,100%),1fr));gap:16px}
+.sfCard{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.sfCard>a{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:24px;flex:1}
+.sfCard:hover{border-color:var(--ocean)}.sfCard>a h2{font-size:1.29rem;margin:0}.sfCard p{font-size:.95rem;font-weight:430;color:var(--sub);margin:0 0 12px;line-height:1.65}
+.sfCard .spread{font-size:.83rem;color:var(--sub)}.sfCard strong,.sf .sfCard small,.sfFull small{color:var(--ocean)}
+.sfCard details{padding:0 24px 20px}.sfCard details a{display:block;padding:6px 0}.sf progress{display:block;appearance:none;width:100%;height:6px;overflow:hidden;border:0;border-radius:8px;background:var(--track);margin:auto 0 0;accent-color:var(--ocean)}
+.sf progress::-webkit-progress-bar{background:var(--track)}.sf progress::-webkit-progress-value{background:var(--ocean)}
+.sfLayout{display:grid;grid-template-columns:minmax(215px,26%) minmax(0,1fr);gap:clamp(20px,3vw,44px);margin:28px 0 0}
+.sfContents{position:sticky;align-self:start;top:22px;max-height:calc(100vh - 56px);overflow:auto;padding-right:9px}
+.sfContents h2{font-size:1.26rem}.sfContents span{color:var(--sub);font-size:.86rem}.sfContents progress{margin:14px 0 18px}.sfContents summary{margin-bottom:10px;color:var(--ocean)}
+.sfContents a{align-items:baseline;display:flex;font-size:.86rem;font-weight:510;line-height:1.5;padding:10px 8px;border-radius:9px;margin-bottom:2px}.sfContents b{color:var(--ocean);min-width:18px}.sfContents a:hover,.sfContents [aria-current]{background:var(--ice);color:var(--ocean)}
+.sfText{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3vw,44px);min-width:0;overflow-wrap:anywhere}
+.sfText h1{font-size:clamp(1.8rem,2.8vw,2.6rem);letter-spacing:-.04em;line-height:1.18;margin:10px 0 24px}
+.sfText p{font-size:1.075rem;line-height:1.83;color:var(--ink);margin:1.18em 0}.sfText p code{background:var(--ice);color:var(--ocean);border-radius:5px;padding:2px 5px;font-size:.94em}
+.sfText figure{margin:28px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden}.sfText figure>a{display:block;cursor:zoom-in;background:white}.sfText img{display:block;width:100%;max-height:510px;object-fit:contain}.sfText figcaption{background:var(--bg);font-size:.89rem;padding:14px 16px;color:var(--sub)}.sfText figcaption a{margin-top:6px;font-size:.85rem}.sfText details{margin-top:20px;padding:16px 0;border-top:1px solid var(--line)}
+.sfTest{padding:clamp(14px,2vw,24px);background:var(--ice);border-radius:14px;margin:30px 0}.sfTest h2{font-size:1.18rem;margin:10px 0 16px}.sfTest details{padding:0;border:0}.sfTest summary{color:var(--ocean)}.sfJump{display:none}
+.sfFull select{max-width:100%}.sfReview{margin:28px 0}.sfReview>summary{font-size:1.15rem}.sfTest input{accent-color:var(--ocean);display:block;width:100%;margin-top:12px}
+@media(max-width:1050px){.sfContents{display:none}.sfLayout{display:block}.sfJump{display:grid;gap:10px;margin:0 0 22px;grid-template-columns:minmax(0,1fr)}.sfJump select{width:100%}.sfText{max-width:780px;margin:auto}}
+@media(max-width:550px){.sfText{padding:18px}.sfText p{font-size:1rem;line-height:1.75}.sfCard>a{padding:18px}.sfFull .btn{font-size:.85rem}}
+
+.db{--ice:#ffebe4;--ocean:#a5381e}.dark .db{--ice:#432e33;--ocean:#ffae93}.db .sfHero{background:linear-gradient(115deg,#16263b,#343047 62%,#803b36)}.db .sfHero small,.db .sfHero p{color:#ffebe4}.db .sfHero>svg{transform:translateY(-4%)}.db .sfGrid{margin-bottom:28px}.db .sfHero svg text{paint-order:stroke;stroke:#ffffff90;stroke-width:2px}.db .sfCard summary{font-size:.85rem;color:var(--ocean)}
+.sfHero>svg:not(.lucide){height:auto;max-height:95%;pointer-events:none}
+.db .sfHero>svg:not(.lucide){width:36%;bottom:4%}
+@media(max-width:720px){.db .sfHero>svg:not(.lucide){width:140px;bottom:0}.sfHero>svg:not(.lucide){max-height:95px}}
+
+.dbDoc{border-top:1px solid var(--line);padding:14px 0;gap:12px}.dbDoc:first-of-type{margin-top:15px}.dbDoc a:last-child{font-size:.85rem;color:var(--ocean)}.db .sfTest output{font-weight:bold;float:right}

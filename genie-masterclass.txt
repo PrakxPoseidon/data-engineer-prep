@@ -1,0 +1,2937 @@
+# **Complete Databricks Genie Code Masterclass – From Zero to Advanced**
+
+I'll break down the entire masterclass into a structured learning guide, starting from the fundamentals and moving towards advanced concepts like **Harness Engineering, Agentic AI, MCPs, Skills, Session Forking, Lakeflow Declarative Pipelines, Workflow Automation and Genie Code CLI.**
+
+My goal is not just to explain what the instructor is doing. I want you to understand:
+
+1. What each technology actually is.
+2. Why Databricks introduced it.
+3. How it works internally.
+4. How you would use it as a Data Engineer.
+5. Practical examples and code.
+6. What you need to know to use it in real-world projects.
+
+We'll approach this as a Data Engineer learning to work with AI-powered Databricks development.
+
+# **PART 1. Understanding the Databricks AI ecosystem**
+
+## **1. First, what is Databricks Genie?**
+
+[Full page Genie Code | Databricks on AWS](https://images.openai.com/static-rsc-4/1Sn9rbx0uBb001IVxwhHnnPu1iLRwZw93uyTALLCV0ZntLy8WSDIuVisVd87UqHY-4vICcnx6FKFw_X5e899n9ieL71USREJ_uS-a0CssPIt695xGMrqlJe7RUMJoMpPaOry6uAVykfkWlfuMTFnwf0SVG0I1DHg1Z4cJnu-brY?purpose=inline)
+
+[docs.databricks.com](https://docs.databricks.com/aws/en/genie-code/full-page?utm_source=chatgpt.com)
+
+Before understanding Genie Code, you need to understand the larger Databricks AI ecosystem.
+
+Traditionally, when working as a Data Engineer, you perform tasks such as:
+
+- Writing SQL queries.
+- Creating PySpark notebooks.
+- Developing ETL pipelines.
+- Creating Delta tables.
+- Building workflows.
+- Debugging failed jobs.
+- Investigating data quality issues.
+- Understanding unfamiliar datasets.
+
+Most of these tasks require manually writing code or navigating the Databricks workspace.
+
+Databricks introduced AI-powered capabilities to simplify these activities.
+
+**Databricks Genie is an AI-powered experience that allows users to interact with their data and Databricks environment using natural language.**
+
+For example, imagine you have the following tables:
+
+```plaintext
+DEMO_CATALOG
+│
+├── BRONZE
+│   ├── CUSTOMERS
+│   ├── ORDERS
+│   └── ORDER_ITEMS
+│
+├── SILVER
+│   ├── CLEAN_CUSTOMERS
+│   └── CLEAN_ORDERS
+│
+└── GOLD
+    ├── CUSTOMER_REVENUE
+    └── SALES_SUMMARY
+```
+
+Normally, if your manager asks:
+
+"How much revenue did we generate last month?"
+
+You would:
+
+1. Identify the appropriate table.
+2. Understand the schema.
+3. Write a SQL query.
+4. Execute it.
+5. Validate the result.
+6. Share the answer.
+
+With an appropriately configured Genie experience, you can ask:
+
+> Calculate total revenue generated last month and break it down by customer segment.
+
+The AI can interpret the question, identify relevant data and generate an answer.
+
+This is the fundamental idea behind Databricks Genie.
+
+## **2. The three important components**
+
+The instructor divides the ecosystem into three broad areas.
+
+**1. Genie**
+
+Analytics
+
+# **Ask questions about data**
+
+Used by business users, analysts, managers and technical users to retrieve insights using natural language.
+
+**2. Genie agents**
+
+Agentic workflows
+
+# **Build specialized AI agents**
+
+Agents can handle domain-specific tasks and interact with tools and other components.
+
+**3. Genie Code**
+
+Development
+
+# **Build and manage data solutions**
+
+AI-powered development assistance for writing, editing, understanding, debugging and operating Databricks workloads.
+
+Let's understand each one.
+
+### **A. Genie – Natural language analytics**
+
+[AI/BI Genie + Databricks SQL Serverless + Unity Catalog Demo/Workshop - Caio Moreno - Medium](https://images.openai.com/static-rsc-4/ynSuZldK7HMK4H6LPz8we0Z8VhkelFuOF6kj7yCc4gutMC-eljZaQWI7CcBadIhEcLx4q04pNXT5nuAV2TPrjBXIdiw3FVV_NP7puGGZvV0ldHBdXWD0SOAq8C4LkGPj2uRHebKvWJwOjRYmB42MET6y-clbQeZjFVAxXyGdb-E?purpose=inline)
+
+[caiomsouza.medium.com](https://caiomsouza.medium.com/ai-bi-genie-databricks-sql-serverless-unity-catalog-demo-workshop-bbfeb39ae0be?utm_source=chatgpt.com)
+
+Imagine your organization has a sales database with 50 tables.
+
+A business manager doesn't necessarily know SQL.
+
+They can ask:
+
+```plaintext
+Show me the top 10 customers
+based on total revenue.
+```
+
+Genie can translate the natural language question into SQL and provide the results.
+
+For example, the underlying SQL might look like:
+
+```sql
+SELECT
+    CUSTOMER_ID,
+    SUM(ORDER_AMOUNT) AS TOTAL_REVENUE
+FROM GOLD.ORDERS
+GROUP BY CUSTOMER_ID
+ORDER BY TOTAL_REVENUE DESC
+LIMIT 10;
+```
+
+**Important:** Genie is not simply a generic chatbot. Its accuracy depends on the data it can access, the Unity Catalog permissions, the semantic configuration and the business context provided.
+
+Typical use cases:
+
+- Business intelligence.
+- KPI analysis.
+- Revenue analysis.
+- Customer segmentation.
+- Operational reporting.
+- Asking questions about pipeline performance.
+
+### **B. Genie agents**
+
+Think of an AI agent as an AI system that can work towards a specific objective using instructions, tools and sometimes multiple steps.
+
+For example, imagine you want to create a Customer Analytics Agent.
+
+Its responsibilities could be:
+
+1. Retrieve customer information.
+2. Analyze customer purchasing patterns.
+3. Calculate customer lifetime value.
+4. Identify customers with declining engagement.
+5. Generate a report.
+
+Instead of asking a chatbot to answer one question, you're building a specialized system that performs a particular business function.
+
+An agent may use tools, other agents or data sources to complete its task.
+
+### **C. Genie Code**
+
+[Introducing Genie Code | Databricks Blog](https://images.openai.com/static-rsc-4/rKc-C1W3IH6RlNQ64fe8_H0-KxAxCXXwStzvLXLPkFAbovdRLdarGkaZfh5sjy5WpCwwACpJ2Jhwn_5X-JfQFqRIBBEO0VmEWLl5xL9Ai0ehpxFzSenIAiLiSmTXkWya0U_HNgksXFYknmIVKMLrGgbnvcRWl6pkaO0Q40D5-q4?purpose=inline)
+
+[databricks.com](https://www.databricks.com/blog/introducing-genie-code?utm_source=chatgpt.com)
+
+This is the most important component for a Data Engineer.
+
+Think of Genie Code as an AI development assistant integrated into the Databricks environment.
+
+You can ask:
+
+```plaintext
+Create an end-to-end ETL pipeline.
+
+Read data from the Bronze layer.
+Clean the records.
+Remove duplicates.
+Apply data quality checks.
+Create a Gold aggregation table.
+```
+
+Genie Code can help:
+
+- Generate PySpark code.
+- Write SQL queries.
+- Create notebooks.
+- Build Lakeflow pipelines.
+- Debug errors.
+- Understand existing projects.
+- Work with files and tables.
+- Assist with jobs and workflows.
+
+The important distinction:
+
+| Component    | Primary purpose                         |
+| ------------ | --------------------------------------- |
+| Genie        | Ask questions about data                |
+| Genie agents | Execute specialized AI tasks            |
+| Genie Code   | Assist with development and engineering |
+
+# **PART 2. Understanding Harness Engineering**
+
+This is probably the most important theoretical concept in the entire masterclass.
+
+## **3. What is Harness Engineering?**
+
+First, understand a common misconception.
+
+An LLM (Large Language Model) is not automatically capable of performing every task in your Databricks workspace.
+
+An LLM can generate code, explain concepts and reason about a problem.
+
+But generating code and executing code are two different things.
+
+For example, suppose you ask an LLM:
+
+```plaintext
+Create a PySpark ETL pipeline
+and save the output as a Delta table.
+```
+
+The LLM can generate:
+
+```python
+df = spark.read.csv("/mnt/input/customers.csv")
+
+df.write.format("delta").mode("overwrite") \
+    .saveAsTable("demo_catalog.silver.customers")
+```
+
+But can the LLM independently:
+
+- Access your Databricks workspace?
+- Check whether the file exists?
+- Create the required schema?
+- Execute the code?
+- Check whether the table was created?
+- Validate the output?
+
+Not without suitable tools, permissions and an execution environment.
+
+This is where Harness Engineering comes into the picture.
+
+**Harness Engineering is the design of the surrounding systems, tools, instructions, execution mechanisms and feedback loops that enable an AI model to complete tasks reliably.**
+
+## **4. Understanding the architecture**
+
+**USER**
+
+Provides a natural language requirement
+
+**LLM – Brain**
+
+Understands the request and generates a plan
+
+## **HARNESS LAYER**
+
+**Tools**
+
+Read, write, execute
+
+**Planning**
+
+Break tasks into steps
+
+**Permissions**
+
+Access control
+
+**Feedback**
+
+Observe and validate
+
+**EXECUTION AND VERIFICATION**
+
+Creates files, runs tasks and checks results
+
+Let's understand each component.
+
+### **4.1 LLM – The brain**
+
+LLM stands for Large Language Model.
+
+Examples include models from OpenAI, Anthropic and Google.
+
+The LLM is responsible for:
+
+- Understanding natural language.
+- Generating code.
+- Reasoning about tasks.
+- Selecting appropriate tools.
+- Planning execution steps.
+
+### **4.2 Tools – The hands**
+
+Tools allow an AI system to interact with external systems.
+
+Imagine these Python functions:
+
+```python
+def read_file(path):
+    pass
+
+def create_notebook(name):
+    pass
+
+def execute_sql(query):
+    pass
+
+def create_pipeline(configuration):
+    pass
+
+def validate_table(table_name):
+    pass
+```
+
+These functions represent the kind of capabilities that can be exposed to an AI agent.
+
+The AI can decide when it needs a particular tool.
+
+For example:
+
+User:
+
+```plaintext
+Create a table from my CSV file.
+```
+
+AI reasoning:
+
+1. I need to locate the CSV file.
+2. I need to inspect its structure.
+3. I need to generate a table creation operation.
+4. I need to execute it.
+5. I need to verify the table.
+
+The agent calls the appropriate tools at each step.
+
+### **4.3 Planning – The task manager**
+
+Suppose you ask:
+
+```plaintext
+Create a Bronze-Silver-Gold pipeline
+from the customer and orders tables.
+```
+
+Instead of doing everything in one step, the agent can create a plan:
+
+```plaintext
+TASK PLAN
+
+[ ] Inspect customer table
+[ ] Inspect orders table
+[ ] Understand schemas
+[ ] Create Bronze ingestion
+[ ] Create Silver transformations
+[ ] Create Gold aggregations
+[ ] Apply data quality rules
+[ ] Validate the pipeline
+```
+
+This makes complex tasks manageable.
+
+### **4.4 Feedback loop – The quality controller**
+
+This is particularly important.
+
+An ordinary code generator might produce code and stop.
+
+An agentic system can:
+
+1. Generate code.
+2. Execute code.
+3. Observe the result.
+4. Detect errors.
+5. Modify the code.
+6. Execute it again.
+7. Validate the result.
+
+For example:
+
+```plaintext
+Attempt 1:
+Create Delta table.
+
+Result:
+Schema does not exist.
+
+Attempt 2:
+Create schema.
+
+Result:
+Schema created successfully.
+
+Attempt 3:
+Create Delta table.
+
+Result:
+Table created successfully.
+
+Attempt 4:
+Validate table.
+
+Result:
+Validation successful.
+```
+
+This is the fundamental idea behind an agentic execution loop.
+
+**Remember this distinction:**
+
+- LLM = Brain.
+- Tools = Hands.
+- Harness = The complete operating environment.
+- Feedback loop = Observe, correct and improve.
+
+Genie Code uses Databricks-specific integrations to make this development experience useful inside Databricks.
+
+One important qualification: the instructor's suggestion that Databricks is always superior to Claude Code is an opinion, not a universal technical fact. The better tool depends on the task, integrations, governance and development environment.
+
+# **PART 3. Getting started with Databricks Genie Code**
+
+## **5. Databricks Free Edition**
+
+The instructor demonstrates using Databricks Free Edition.
+
+[Databricksが無料で利用できる！？Databricks Free Editionが提供開始されたので試してみた | DevelopersIO](https://images.openai.com/static-rsc-4/Uxp7kJiPT0KjO3o5AOJLXPKOk3Yh4lUpNkc9dBeXhJ2HUnaM7fRqiZuZpZDVx0NLVAZBJmt3vEKVv0HJzvgAoBibZTbRobWRVPQWeHYkn3BZDm_bfVS1jKZ9XW5eyEBkS9KYzH1Z6TA6d_Rrphc6YZ4exA4cuGW4q9ts3X0TC3g?purpose=inline)
+
+[dev.classmethod.jp](https://dev.classmethod.jp/articles/databricks-try-free-edition/?utm_source=chatgpt.com)
+
+You can use the free environment to learn many Databricks concepts without purchasing a paid workspace.
+
+The general setup:
+
+1. Open the [Databricks Free Edition](https://www.databricks.com/learn/free-edition?utm_source=chatgpt.com) page.
+2. Create an account.
+3. Open your Databricks workspace.
+4. Explore Catalog Explorer.
+5. Create a catalog and schema.
+6. Upload sample datasets.
+7. Start using the available AI development features.
+
+Be aware that Free Edition has resource, feature and usage limitations. Not every capability available in an enterprise workspace is necessarily available in the free environment.
+
+## **6. Understanding Catalogs, Schemas and Tables**
+
+Before using Genie Code, you need to understand the Unity Catalog structure.
+
+[Databricks tables concepts | Databricks on Google Cloud](https://images.openai.com/static-rsc-4/K6AynTagYXD0B1kM7q5RYN6PRs3BSexzRPRrkGoOQJe3Q5q-sYbuBJnlNQtmCb7jUDg-wtIfjRbohblOk47oZ24Fbrw2XScy4tAgCxwYX3wUDUfTXEUpmVNBdmoVm1x2j6vF3gfesk_iZ16QzXTXrYBLbnWCXHNa-aZ5CZWFvYI?purpose=inline)
+
+[docs.databricks.com](https://docs.databricks.com/gcp/en/tables/tables-concepts?utm_source=chatgpt.com)
+
+Databricks follows a three-level namespace:
+
+```plaintext
+CATALOG
+   |
+   └── SCHEMA
+          |
+          └── TABLE
+```
+
+For example:
+
+```plaintext
+demo_catalog.bronze.orders
+```
+
+This means:
+
+| Component | Value        |
+| --------- | ------------ |
+| Catalog   | demo_catalog |
+| Schema    | bronze       |
+| Table     | orders       |
+
+The catalog is the highest-level logical container.
+
+The schema organizes related tables, views and other database objects.
+
+The table stores the actual data.
+
+### **How to create these objects**
+
+```sql
+CREATE CATALOG IF NOT EXISTS demo_catalog;
+
+CREATE SCHEMA IF NOT EXISTS
+demo_catalog.bronze;
+
+CREATE SCHEMA IF NOT EXISTS
+demo_catalog.silver;
+
+CREATE SCHEMA IF NOT EXISTS
+demo_catalog.gold;
+```
+
+Create a sample table:
+
+```sql
+CREATE TABLE demo_catalog.bronze.orders
+(
+    order_id INT,
+    customer_id INT,
+    order_amount DOUBLE,
+    order_date DATE
+);
+```
+
+Insert sample data:
+
+```sql
+INSERT INTO demo_catalog.bronze.orders
+VALUES
+(1, 101, 5000, '2026-11-01'),
+(2, 102, 3000, '2026-11-02'),
+(3, 101, 7000, '2026-11-03'),
+(4, 103, 2000, '2026-11-04');
+```
+
+Now Genie Code has a sample dataset to understand and work with, subject to your permissions.
+
+# **PART 4. Understanding Genie Code's interface**
+
+## **7. The Genie Code workspace**
+
+[Genie Codeを使用する | Databricks on AWS](https://images.openai.com/static-rsc-4/MqtGtJxYxv4eyV6w8FniDwSy2jDYFEXXyEmNMLwABDNpMfHDhfLr8Zo9s4-GFzWr-3eqB4uewXimITcJfyqndkoEos2wWfJsWbrccBn8Il6UWhS6aDSKBmGlirE-sMoykPenbu6A5nd7cZOTNRMB9UUESaxg5VrbWSrO4kQfxD8?purpose=inline)
+
+[docs.databricks.com](https://docs.databricks.com/aws/ja/genie-code/use-genie-code?utm_source=chatgpt.com)
+
+The instructor explains several areas of the Genie Code interface.
+
+| Feature       | Purpose                                       |
+| ------------- | --------------------------------------------- |
+| New Chat      | Start a new AI conversation                   |
+| Chat History  | Access previous conversations                 |
+| Customization | Configure instructions, connectors and skills |
+| Schedules     | Schedule recurring prompts                    |
+| Plus (+)      | Add context and supported resources           |
+| Chat Window   | Communicate with Genie Code                   |
+
+The most important thing to understand is that Genie Code is not restricted to answering questions.
+
+It can also assist with modifying your Databricks development assets.
+
+For example:
+
+```plaintext
+Create a PySpark notebook that reads
+the orders table from the Bronze layer,
+removes duplicates and writes the
+cleaned output into Silver.
+```
+
+Depending on the available integrations and permissions, it can generate or edit the notebook directly.
+
+## **8. Using Genie Code to understand an existing project**
+
+This is one of the most useful applications for Data Engineers.
+
+Imagine you join an organization and are assigned to an existing Databricks project.
+
+You have:
+
+- 50 tables.
+- 20 notebooks.
+- 15 pipelines.
+- Multiple schemas.
+- Several transformation layers.
+
+You don't understand the project architecture.
+
+Traditionally, you would spend hours exploring notebooks and SQL queries.
+
+Instead, you can ask Genie Code:
+
+```plaintext
+Analyze the demo_catalog.
+
+Provide:
+
+1. All available schemas.
+2. All tables in each schema.
+3. Table descriptions and column names.
+4. Approximate record counts where available.
+5. Relationships between tables.
+6. Potential duplicate records.
+7. Data quality issues.
+8. Existing Bronze-Silver-Gold architecture.
+
+Do not modify any existing objects.
+Only perform analysis.
+```
+
+Genie Code can investigate the accessible assets and prepare a summary.
+
+### **Why is this useful?**
+
+Consider a real-world example.
+
+You join a Data Engineering team and your manager says:
+
+"Understand the existing customer data pipeline before making changes."
+
+You can use Genie Code to investigate:
+
+- Where the data originates.
+- Which tables are being processed.
+- What transformations are applied.
+- Which tables are consumed downstream.
+- Whether there are potential data quality problems.
+
+This is called project understanding or codebase exploration.
+
+**Important:** Always distinguish between what the AI actually inspected and what it inferred. A table count, relationship or pipeline dependency should be verified against the real workspace.
+
+# **PART 5. Workflow Automation and Scheduling**
+
+## **9. What are Genie Code Schedules?**
+
+This is one of the most interesting features demonstrated in the masterclass.
+
+First, understand a common problem in Data Engineering.
+
+Imagine your organization has 100 pipelines.
+
+Every morning, you arrive at the office and need to check:
+
+- Which pipelines succeeded?
+- Which pipelines failed?
+- Which pipelines are still running?
+- Which failures were resolved?
+- What caused the failures?
+- Which jobs require attention?
+
+You might manually open the Workflows section and inspect individual runs.
+
+This is repetitive work.
+
+Genie Code schedules can help automate recurring AI tasks.
+
+[Chat in Genie | Databricks on AWS](https://images.openai.com/static-rsc-4/2BSBcJNJ-SYHI4Iikt6yPGOfds4T2BXxBn2tGuootqsApbtXQ5G6DVNUProAevwDoewDVtDyGE3L3bqbeb4K_28RmivR8MpZRvJe_bVMuTf1vwcw-ZurtocKWelIt_9gUdg3DkWQhW9N1bPFmZMcCqqefP8YYYSiH5OQ2_AILJo?purpose=inline)
+
+[docs.databricks.com](https://docs.databricks.com/aws/en/workspace/genie-chat?utm_source=chatgpt.com)
+
+### **Example: Daily pipeline monitoring report**
+
+Suppose you want a report every morning at 8 AM.
+
+You could provide a prompt like this:
+
+```plaintext
+Analyze the Databricks job runs from the previous night.
+
+For each job, provide:
+
+1. Job name.
+2. Run ID.
+3. Start time.
+4. End time.
+5. Execution duration.
+6. Final status.
+7. Error message if failed.
+8. Whether the issue was resolved.
+9. Recommended action.
+
+Summarize the report into:
+
+- Successful pipelines.
+- Failed pipelines.
+- Running pipelines.
+- Critical failures.
+- Overall operational health.
+
+Do not modify or restart any jobs.
+```
+
+You configure the schedule:
+
+**Example scheduling configuration**
+
+Task name
+
+**Daily Pipeline Report**
+
+Frequency
+
+**Every day**
+
+Execution time
+
+**8:00 AM**
+
+Timezone
+
+**Asia/Kolkata**
+
+Task
+
+**Execute the saved prompt**
+
+The schedule runs the configured prompt at the specified time, subject to the feature's scheduling and execution capabilities.
+
+### **Important distinction: Schedule versus Workflow**
+
+These are not the same thing.
+
+| Genie Code Schedule                           | Databricks Workflow / Job                   |
+| --------------------------------------------- | ------------------------------------------- |
+| Schedules an AI task or prompt                | Schedules data processing tasks             |
+| Can generate summaries and analyses           | Runs notebooks, SQL, Python and other tasks |
+| Useful for AI-assisted operations             | Useful for production orchestration         |
+| Does not automatically become an ETL pipeline | Executes configured data workloads          |
+
+For example:
+
+- Genie Code schedule: Summarize yesterday's pipeline failures.
+- Databricks Job: Run the customer ingestion pipeline every night.
+
+You should understand both as a Data Engineer.
+
+# **PART 6. Advanced Prompting – @ and / commands**
+
+## **10. What is the @ symbol?**
+
+The `@` symbol allows you to reference relevant workspace context in your conversation.
+
+Imagine you have these tables:
+
+```plaintext
+demo_catalog.bronze.orders
+demo_catalog.bronze.customers
+demo_catalog.silver.clean_orders
+```
+
+You ask:
+
+```plaintext
+Analyze this table and identify duplicate records.
+```
+
+But which table are you referring to?
+
+Genie Code might need clarification.
+
+Instead, you can explicitly reference the table using the context picker.
+
+For example:
+
+```plaintext
+@demo_catalog.bronze.orders
+
+Analyze the table and identify:
+1. Duplicate order IDs.
+2. Null values.
+3. Invalid order amounts.
+4. Incorrect date values.
+```
+
+This is useful because you are explicitly telling the AI which asset you want it to work with.
+
+Other possible context types include:
+
+- Files.
+- Folders.
+- Notebooks.
+- Tables.
+- Other supported workspace resources.
+
+Think of `@` as a way of providing context.
+
+## **11. What is the / symbol?**
+
+The `/` symbol opens available slash commands.
+
+Think of these as shortcuts.
+
+For example:
+
+```plaintext
+/find-tables
+```
+
+The instructor also demonstrates a command called:
+
+```plaintext
+/btw
+```
+
+Let's understand BTW properly.
+
+BTW stands for "By The Way."
+
+Suppose your current conversation is:
+
+```plaintext
+User:
+Create a Bronze-Silver-Gold pipeline.
+
+AI:
+I have created the pipeline structure.
+
+User:
+Validate the Gold layer.
+```
+
+Suddenly, you remember something else:
+
+"What is the difference between a materialized view and a streaming table?"
+
+You don't necessarily want to interrupt the current conversation.
+
+You can use the BTW command to ask a separate question.
+
+The key idea is that BTW lets you ask a side question without directly adding it to the original conversation thread.
+
+Depending on the available interface, you can choose to continue the original thread with that discussion.
+
+**Remember:**
+
+- `@` = Reference context.
+- `/` = Invoke a command or shortcut.
+- `/btw` = Ask a side question.
+
+These are interface-specific features, so the exact commands available may change with Databricks updates.
+
+# **PART 7. Session Forking – One of the most important concepts**
+
+## **12. What is Session Forking?**
+
+If you understand Git, this concept will be easy.
+
+Let's first understand Git forking.
+
+Suppose there is an original GitHub repository:
+
+```plaintext
+ORIGINAL REPOSITORY
+```
+
+You create a fork:
+
+```plaintext
+ORIGINAL REPOSITORY
+       |
+       |
+       └── FORKED REPOSITORY
+```
+
+Now you can experiment with the fork without directly modifying the original repository.
+
+Genie Code uses a similar idea for conversations.
+
+### **Example**
+
+Imagine you are working on an important conversation.
+
+```plaintext
+CHAT 1
+
+User:
+Create an ETL pipeline.
+
+AI:
+Here is the pipeline architecture.
+
+User:
+Add incremental processing.
+
+AI:
+I have added incremental processing.
+```
+
+Now you want to experiment with a completely different approach.
+
+You don't want to lose the original discussion.
+
+What do you do?
+
+You fork the conversation.
+
+**Original Chat**
+
+ETL pipeline with incremental processing
+
+**Chat Fork A**
+
+Experiment with Auto Loader
+
+**Chat Fork B**
+
+Experiment with Change Data Feed
+
+Each fork can continue independently from its shared conversation history.
+
+The original conversation remains available.
+
+The fork starts with the previous conversation context and lets you continue in a separate branch.
+
+### **When should you use session forking?**
+
+Imagine you are building a pipeline and have two implementation options:
+
+**Approach A:** Use Auto Loader.
+
+**Approach B:** Use Structured Streaming with a different source configuration.
+
+You can fork your conversation and explore both approaches independently.
+
+This is particularly useful when:
+
+- Experimenting with different solutions.
+- Debugging code.
+- Comparing architectural approaches.
+- Trying different prompts.
+- Preserving an important discussion.
+
+### **Forking versus Git branching**
+
+Don't confuse the two.
+
+| Session forking                          | Git branching                            |
+| ---------------------------------------- | ---------------------------------------- |
+| Creates a separate conversation path     | Creates a separate code development path |
+| Preserves previous chat context          | Preserves repository history             |
+| Useful for AI experimentation            | Useful for collaborative development     |
+| Does not automatically version your code | Tracks code changes when committed       |
+
+# **PART 8. Genie Code inside Notebooks**
+
+## **13. Inline Genie Code**
+
+[Obtenha ajuda com programação da Genie Code. | Databricks on Google Cloud](https://images.openai.com/static-rsc-4/a6hff3EaCb7PNSY0MHkxW6j6uOG4pF_ayNDJ0CgmgebQVtutksxJElXmjsxiSdM20W1bvawj5DsnyLyEb-K5Gf1ASUoI2L2hSm6fi0Iomp4RS6ipi-bgSm7UwHGmHphXGzXFfuS_uhsN6pT9fNJKLzuAf0qHPb_aWf31V_lZZlg?purpose=inline)
+
+[docs.databricks.com](https://docs.databricks.com/gcp/pt/notebooks/code-assistant?utm_source=chatgpt.com)
+
+This is where Genie Code becomes extremely useful for day-to-day development.
+
+You don't always need to open a separate chatbot.
+
+You can use AI assistance directly inside your notebook.
+
+Imagine you have opened a PySpark notebook and need to connect to PostgreSQL.
+
+Normally, you might search documentation and write the boilerplate code yourself.
+
+Instead, ask Genie Code:
+
+```plaintext
+Write PySpark code to connect to
+PostgreSQL using JDBC.
+
+Read the customer table and
+display the first 10 records.
+```
+
+It might generate something like:
+
+```python
+jdbc_url = "jdbc:postgresql://host:5432/database"
+
+connection_properties = {
+    "user": dbutils.secrets.get(
+        scope="my_scope",
+        key="db_user"
+    ),
+    "password": dbutils.secrets.get(
+        scope="my_scope",
+        key="db_password"
+    ),
+    "driver": "org.postgresql.Driver"
+}
+
+customers_df = (
+    spark.read
+    .jdbc(
+        url=jdbc_url,
+        table="public.customers",
+        properties=connection_properties
+    )
+)
+
+display(customers_df.limit(10))
+```
+
+Notice something important.
+
+The code uses secret management rather than hardcoding credentials.
+
+You should never put real passwords or API keys directly into production notebooks.
+
+### **Accepting generated code**
+
+The instructor demonstrates an important workflow:
+
+1. Ask Genie Code to generate code.
+2. Review the generated code.
+3. Check the logic.
+4. Accept the suggested changes.
+5. Modify any environment-specific values.
+6. Execute the notebook.
+7. Validate the results.
+
+This is called human-in-the-loop development.
+
+The AI generates the code, but the developer remains responsible for approving and validating it.
+
+## **14. Inline assistant versus full notebook assistant**
+
+There are two different experiences demonstrated.
+
+| Inline assistance                      | Full notebook assistance                  |
+| -------------------------------------- | ----------------------------------------- |
+| Works around the selected code or cell | Can consider the broader notebook context |
+| Good for small code generation         | Good for complex modifications            |
+| Generate a SQL query                   | Build a multi-step ETL notebook           |
+| Write a PySpark function               | Refactor multiple notebook sections       |
+
+### **Example: Full notebook task**
+
+Imagine your notebook contains:
+
+```plaintext
+Cell 1: Read customer data
+Cell 2: Read orders data
+Cell 3: Join datasets
+Cell 4: Apply transformations
+Cell 5: Write Delta table
+```
+
+Now ask:
+
+```plaintext
+Review the entire notebook.
+
+Add incremental processing,
+handle null values, remove duplicates,
+and implement appropriate error handling.
+
+Do not overwrite the existing logic
+without explaining the proposed changes.
+```
+
+The assistant can use notebook context to propose or make broader changes.
+
+This is much more powerful than simply generating one isolated code snippet.
+
+# **PART 9. Lakeflow Declarative Pipelines**
+
+## **15. What is Lakeflow Declarative Pipelines?**
+
+[Develop and debug ETL pipelines with the Lakeflow Pipelines Editor | Databricks on AWS](https://images.openai.com/static-rsc-4/J0tthiIh7mg6a_3mWWnsIPOI6pbv-Gz6wom0bufiABZjpMdsV3r7S5dbeRlR4jn78D6pNZBXFtTNmxum6MNgcQFC-ohV48Le9h9wTh5jj6yeeG3phhG5fhHuaFDSFipNZ0GyAjubKjirK1bKy8qDoe8pXcdYgmLIqoaZznUXGkI?purpose=inline)
+
+[docs.databricks.com](https://docs.databricks.com/aws/en/ldp/multi-file-editor?utm_source=chatgpt.com)
+
+This is a very important concept for Data Engineers.
+
+Before understanding Genie Code's pipeline generation, you need to understand Lakeflow Declarative Pipelines.
+
+Earlier, Databricks used the name Delta Live Tables (DLT).
+
+The terminology evolved into Lakeflow Spark Declarative Pipelines and related Lakeflow capabilities.
+
+The central concept is that you describe the transformations and dependencies, while the pipeline framework manages much of the execution and orchestration.
+
+### **Traditional PySpark approach**
+
+Suppose you need to create three layers:
+
+```plaintext
+SOURCE DATA
+    |
+    v
+BRONZE
+    |
+    v
+SILVER
+    |
+    v
+GOLD
+```
+
+Traditionally, you would write code for:
+
+- Reading data.
+- Writing Bronze tables.
+- Cleaning data.
+- Handling incremental ingestion.
+- Creating Silver tables.
+- Creating aggregations.
+- Managing dependencies.
+- Applying quality checks.
+- Scheduling and monitoring execution.
+
+This involves a lot of boilerplate code.
+
+Declarative pipelines simplify how you define these transformations.
+
+### **Traditional versus declarative programming**
+
+**Traditional imperative approach:**
+
+You tell the system exactly how to perform each operation.
+
+For example:
+
+```python
+df = spark.read.csv("/input/orders.csv")
+
+clean_df = df.dropDuplicates(["order_id"])
+
+clean_df.write.format("delta").saveAsTable(
+    "demo_catalog.silver.orders"
+)
+```
+
+**Declarative approach:**
+
+You define what the output dataset should look like and its dependencies.
+
+The pipeline framework manages the execution of the declared datasets.
+
+Conceptually:
+
+```python
+from pyspark import pipelines as dp
+
+@dp.table
+def clean_orders():
+    return (
+        spark.read.table(
+            "demo_catalog.bronze.orders"
+        )
+        .dropDuplicates(["order_id"])
+    )
+```
+
+This is an illustrative Lakeflow-style example; exact supported APIs and syntax depend on the runtime and pipeline language configuration.
+
+## **16. Understanding the Medallion Architecture**
+
+You will frequently encounter this in Databricks interviews.
+
+[The "Medallion Architecture" Pioneered by Databricks Is Just a Floor Plan. It is Not an Architecture of Data Platform. I Never Was.   My mentor Dan L. from DataVaultAlliance say: “The Medallion… | Martin Šafránek | 30 comments](https://images.openai.com/static-rsc-4/F3HTlSDHNdORyeuuAtB9Vlg02DEtMRVlNWbxB0WRaf8GJ7xQ1li6ez70eiFItY6p7C-6QlPk9ysOYebJinWQL7_gh1lLqyYhDqTj88Bg8GMfNcmqGxhxs-JFceTto4qaczW-jIbvAfdhP1a0yTuL82QT9d1JqLfgMKTi-gkTOCg?purpose=inline)
+
+[linkedin.com](https://www.linkedin.com/posts/martinsafranekbi_the-medallion-architecture-pioneered-by-activity-7394304006283558912-kisY?utm_source=chatgpt.com)
+
+The Medallion Architecture divides data into three major layers.
+
+### **Bronze Layer – Raw data**
+
+This layer contains ingested data from source systems.
+
+Example:
+
+```plaintext
+Source: PostgreSQL
+
+CUSTOMERS
+ORDERS
+PRODUCTS
+```
+
+The objective is to retain the source data with minimal transformation.
+
+Typical operations:
+
+- Ingestion.
+- Schema capture.
+- Metadata addition.
+- Source tracking.
+- Initial validation.
+
+### **Silver Layer – Cleaned data**
+
+This layer contains cleaned and transformed data.
+
+Typical operations:
+
+- Removing duplicates.
+- Handling nulls.
+- Standardizing dates.
+- Applying business rules.
+- Joining datasets.
+- Validating records.
+
+Example:
+
+```python
+silver_df = (
+    bronze_df
+    .dropDuplicates(["order_id"])
+    .filter("order_amount > 0")
+)
+```
+
+### **Gold Layer – Business-ready data**
+
+This layer contains data designed for business consumption.
+
+Typical operations:
+
+- Aggregations.
+- KPIs.
+- Dimensional models.
+- Reporting datasets.
+- Business metrics.
+
+Example:
+
+```python
+from pyspark.sql.functions import sum
+
+gold_df = (
+    silver_df
+    .groupBy("customer_id")
+    .agg(
+        sum("order_amount").alias("total_revenue")
+    )
+)
+```
+
+## **17. How Genie Code builds a complete pipeline**
+
+In the masterclass, the instructor provides a prompt similar to:
+
+```plaintext
+Create a Lakeflow Declarative Pipeline.
+
+I have tables in the Bronze schema
+of demo_catalog.
+
+Create three layers:
+
+1. Bronze
+2. Silver
+3. Gold
+
+Perform basic transformations,
+remove duplicates, apply data quality
+checks and create aggregations
+in the Gold layer.
+```
+
+Genie Code can then help generate:
+
+- Pipeline source files.
+- Streaming tables.
+- Materialized views.
+- Transformation logic.
+- Data quality expectations.
+- Pipeline dependencies.
+
+[Desarrollo y depuración de canalizaciones de ETL con el Editor de canalizaciones de Lakeflow: Azure Databricks | Microsoft Learn](https://images.openai.com/static-rsc-4/qNncPIAFz3VADOINaxBmRFsiSzPBF-igP5BhgBaab2wDgcN2ZJJYIph-0sToHMd8VDid0vU-dF6VqquHdIHxIzMYx6LRh7FjaorMmHorZCF0RHb31om1PANWT-LoZQfgtO2wLExItVLnEULZD9nNtsTNojULNgLbi0tK9CqYzgQ?purpose=inline)
+
+[learn.microsoft.com](https://learn.microsoft.com/es-es/azure/databricks/ldp/multi-file-editor?utm_source=chatgpt.com)
+
+The instructor demonstrates that Genie Code can also perform verification.
+
+For example:
+
+```plaintext
+Step 1: Inspect existing schemas.
+Step 2: Generate pipeline code.
+Step 3: Create pipeline assets.
+Step 4: Validate pipeline definitions.
+Step 5: Run a dry run if supported.
+Step 6: Execute pipeline updates.
+Step 7: Verify output datasets.
+```
+
+### **What is a dry run?**
+
+A dry run is a validation-oriented execution that checks aspects of the pipeline without performing the normal full data materialization.
+
+The exact behavior depends on the pipeline operation and environment.
+
+Why is it useful?
+
+Imagine you have 20 transformation steps.
+
+You want to identify configuration or dependency problems before executing a full pipeline update.
+
+A validation or dry-run stage can help identify problems earlier.
+
+### **What are Streaming Tables?**
+
+Streaming tables are designed for incremental processing of streaming or continuously arriving data.
+
+For example:
+
+```plaintext
+Kafka / Event Hubs
+       |
+       v
+Streaming Table
+       |
+       v
+Silver transformations
+       |
+       v
+Gold aggregation
+```
+
+Rather than repeatedly processing the entire source dataset, streaming processing can consume new data incrementally, depending on the source and configuration.
+
+### **What are Materialized Views?**
+
+Materialized views store the results of a query and are maintained by the pipeline framework.
+
+For example:
+
+```sql
+CREATE MATERIALIZED VIEW
+demo_catalog.gold.customer_revenue
+AS
+SELECT
+    customer_id,
+    SUM(order_amount) AS total_revenue
+FROM demo_catalog.silver.clean_orders
+GROUP BY customer_id;
+```
+
+This produces a business-ready aggregation.
+
+**Remember the difference:**
+
+- Streaming table: Incremental data ingestion and processing.
+- Materialized view: Persisted result of a query, maintained by the system.
+
+## **18. Data Quality Expectations**
+
+This is another important topic.
+
+Suppose your orders table has the following data:
+
+| Order ID | Amount |
+| -------- | ------ |
+| 1        | 5000   |
+| 2        | 3000   |
+| 3        | -100   |
+| 4        | 2000   |
+| 5        | NULL   |
+
+The third record is invalid because the amount is negative.
+
+The fifth record might also be invalid depending on your business requirement.
+
+You can define quality expectations.
+
+Illustrative Lakeflow Python syntax:
+
+```python
+from pyspark import pipelines as dp
+
+@dp.expect(
+    "valid_order_amount",
+    "order_amount > 0"
+)
+@dp.table
+def clean_orders():
+    return spark.read.table(
+        "demo_catalog.bronze.orders"
+    )
+```
+
+There are different expectation behaviors:
+
+| Expectation      | Meaning                                        |
+| ---------------- | ---------------------------------------------- |
+| `expect`         | Record a quality violation but retain the row  |
+| `expect_or_drop` | Drop records violating the condition           |
+| `expect_or_fail` | Fail the update when the condition is violated |
+
+These are important for interviews.
+
+### **Why should Genie Code generate quality checks?**
+
+Because developers sometimes forget to implement data quality checks when building pipelines.
+
+You can explicitly ask:
+
+```plaintext
+Add data quality expectations.
+
+1. Order ID cannot be null.
+2. Order amount must be greater than zero.
+3. Customer ID cannot be null.
+4. Order date cannot be in the future.
+
+Apply appropriate expectation behavior.
+Explain which records will be dropped
+and which conditions will fail the pipeline.
+```
+
+This makes your pipeline more robust.
+
+One important correction to the instructor's explanation: Lakeflow Declarative Pipelines is not automatically the future or replacement for every form of ETL. Traditional Spark jobs, SQL, notebooks and other pipeline architectures remain useful depending on the use case.
+
+# **PART 10. Customizing Genie Code**
+
+Now we move into the most advanced and interesting section.
+
+The instructor demonstrates three major customization areas:
+
+1. Connectors.
+2. Instructions.
+3. Skills.
+
+## **19. What are Connectors?**
+
+Imagine Genie Code is an employee in your organization.
+
+It can already work with your Databricks environment.
+
+But what if you want it to:
+
+- Send messages to Slack.
+- Read files from Google Drive.
+- Access GitHub repositories.
+- Interact with Jira.
+- Search the internet.
+- Send emails.
+
+It needs access to those external systems.
+
+Connectors allow Genie Code to interact with supported external tools and services.
+
+[지침, 스킬, 메모리 및 MCP로 Genie 코드 맞춤 설정하기 | Databricks Blog](https://images.openai.com/static-rsc-4/z_mZ9G4pD17-UxxbXaKed1qBIbgTc6JzNYL4uQDAyT4ZzhVB74a8kSWxdRpmAd0bJSkHL0FhOj-zHBDQAUoh_6FhZKeq_yZB8hDJdxaKvFWkdgYndqCCM3BQ3MzuRtku9yRlEnq_SMqtDodTKXSxrzF-BWMj2jC14hrdNfLyP8o?purpose=inline)
+
+[databricks.com](https://www.databricks.com/kr/blog/personalizing-genie-code-instructions-skills-memory-and-mcp?utm_source=chatgpt.com)
+
+Examples of possible integrations include:
+
+- Slack.
+- GitHub.
+- Google Drive.
+- Microsoft services.
+- Atlassian services.
+
+The exact connector availability depends on the workspace, product version and configuration.
+
+### **Practical example: Pipeline failure notification**
+
+Imagine your Databricks pipeline fails.
+
+You want Genie Code to:
+
+1. Retrieve the failed pipeline run.
+2. Analyze the error.
+3. Prepare a summary.
+4. Send a notification to Slack.
+
+Conceptually:
+
+```plaintext
+Databricks Job Failure
+        |
+        v
+Genie Code / Agent
+        |
+        v
+Analyze Failure
+        |
+        v
+Generate Report
+        |
+        v
+Slack Connector
+        |
+        v
+Send Notification
+```
+
+This is an example of integrating AI with external systems.
+
+But remember: a connector only provides the integration. You still need to configure permissions, authentication and the actual workflow.
+
+# **PART 11. MCP – Model Context Protocol**
+
+## **20. What is MCP?**
+
+Very important interview concept
+
+MCP stands for **Model Context Protocol**.
+
+It is an open protocol that standardizes how AI applications connect to external tools and context providers.
+
+Think of it as a common communication standard between AI applications and external systems.
+
+The instructor compares it to USB-C.
+
+Why?
+
+Before USB-C, different devices required different connectors.
+
+Similarly, before standardized tool protocols, developers often created custom integrations for every AI application and every external service.
+
+MCP helps standardize this interaction.
+
+[Model Context Protocol (MCP) Overview | C3 AI Documentation](https://images.openai.com/static-rsc-4/sxukCABIb4yFyk8Qt_lkjcqS0Y1w3cZLYOdiS9cS7T-A0tD48mD7AkPhY9GLsBSHs3KIQ0aJF-eVMlRdLbDCeMuFFkoArKz-R5KUC3JH1g16Z7Gl2Szhz0t9Nv2YKUfixtFM_oVR_G6W3AZOcKem5k4482VnYvsmhvgzhqDUr6M?purpose=inline)
+
+[docs.c3.ai](https://docs.c3.ai/docs/mcpServer/8.9/topic/mcpServer-overview-doc?utm_source=chatgpt.com)
+
+### **20.1 Understanding MCP architecture**
+
+There are three important components.
+
+| Component  | Meaning                                      |
+| ---------- | -------------------------------------------- |
+| MCP Host   | The AI application that uses MCP             |
+| MCP Client | The component that establishes communication |
+| MCP Server | Exposes tools and context to the client      |
+
+Let's understand with an example.
+
+Suppose you want an AI assistant to search the internet.
+
+You have an external search service.
+
+The MCP server exposes a tool such as:
+
+```plaintext
+search_web(query)
+```
+
+Your AI application connects to the MCP server.
+
+Now the AI can use the exposed search functionality.
+
+The interaction looks like this:
+
+```plaintext
+USER
+  |
+  v
+AI APPLICATION
+  |
+  v
+MCP CLIENT
+  |
+  v
+MCP SERVER
+  |
+  v
+EXTERNAL SEARCH API
+  |
+  v
+SEARCH RESULTS
+  |
+  v
+AI APPLICATION
+  |
+  v
+USER RESPONSE
+```
+
+### **20.2 What is the difference between APIs and MCP?**
+
+This is a very important interview question.
+
+An API allows one software application to communicate with another.
+
+MCP provides a standardized protocol through which AI applications can discover and use tools and context exposed by MCP servers.
+
+For example:
+
+**Without MCP:**
+
+You create a custom integration for Slack.
+
+```python
+def send_slack_message(message):
+    # Authenticate
+    # Call Slack API
+    # Send message
+    pass
+```
+
+Then you create another integration for GitHub.
+
+```python
+def create_github_issue(title, body):
+    # Authenticate
+    # Call GitHub API
+    # Create issue
+    pass
+```
+
+You manage authentication, tool descriptions, execution and error handling.
+
+**With MCP:**
+
+A service exposes its functionality through an MCP server.
+
+The AI application can discover the available tools and call them through the standardized protocol.
+
+You still need authentication and configuration, but you don't have to implement a separate custom integration inside every AI application.
+
+### **20.3 What are MCP transports?**
+
+The instructor mentions three terms.
+
+- STDIO.
+- SSE.
+- HTTP.
+
+Let's understand them.
+
+| Transport       | Explanation                                                                         |
+| --------------- | ----------------------------------------------------------------------------------- |
+| STDIO           | Communication using standard input and output, often for locally launched processes |
+| SSE             | Server-Sent Events, historically used for streaming communication                   |
+| Streamable HTTP | HTTP-based transport supported by modern MCP implementations                        |
+
+The modern MCP specification includes Streamable HTTP. SSE is associated with the earlier HTTP+SSE transport approach.
+
+### **20.4 What is an MCP configuration?**
+
+Suppose you have an MCP server.
+
+You need to configure how your AI application connects to it.
+
+A simplified illustrative configuration might look like:
+
+```json
+{
+  "mcpServers": {
+    "search": {
+      "url": "https://example.com/mcp"
+    }
+  }
+}
+```
+
+Real configurations may additionally require authentication, headers, OAuth or other connection settings.
+
+The important thing is that the AI application knows:
+
+- Which MCP server to connect to.
+- Where it is located.
+- How to authenticate.
+- Which capabilities it exposes.
+
+### **20.5 MCP versus Connectors**
+
+These terms are related but not identical.
+
+| Connectors                              | MCP                                        |
+| --------------------------------------- | ------------------------------------------ |
+| Product-level integrations              | Open communication protocol                |
+| Connect applications and services       | Standardizes AI-to-tool communication      |
+| May hide technical implementation       | Defines a common interaction model         |
+| Can use different underlying mechanisms | Can be used to implement tool integrations |
+
+A connector does not necessarily have to use MCP.
+
+Likewise, an MCP server can be developed independently and connected to compatible AI applications.
+
+# **PART 12. Instructions and AGENTS.md**
+
+## **21. What are custom instructions?**
+
+Suppose you work in a company where every developer follows a coding standard.
+
+For example:
+
+- Use snake_case for Python variables.
+- Use camelCase for JavaScript functions.
+- Always include logging.
+- Never hardcode credentials.
+- Use specific libraries.
+- Follow a standard folder structure.
+
+You don't want to repeat these instructions in every single prompt.
+
+You can configure persistent instructions.
+
+[Personnaliser le code Genie avec des instructions personnalisées - Azure Databricks | Microsoft Learn](https://images.openai.com/static-rsc-4/K0YcbCbJ5-zpqdPX3j8hT4izf-tvrq5JYC_QBRinv3DedSky3aVS2D2r4oadHj-Yw_KHLZS9vrsCxKdqwC6NUv7ahiB2SkKrTomu_9q6pxn0a9LuL7Cz4wbJdkWGJSSpvueUJNwozeCb5A9PxUOCxbpwVG-5P8Qu7pbeL3-cmqA?purpose=inline)
+
+[learn.microsoft.com](https://learn.microsoft.com/fr-fr/azure/databricks/genie-code/instructions?utm_source=chatgpt.com)
+
+The instructor demonstrates two types of instructions:
+
+### **A. User instructions**
+
+These are personal preferences for your Genie Code experience.
+
+Example:
+
+```markdown
+# My Coding Preferences
+
+- Use PySpark for distributed data processing.
+- Prefer snake_case for Python functions.
+- Use meaningful variable names.
+- Never hardcode passwords.
+- Use Databricks secrets for credentials.
+- Include error handling.
+- Add comments for complex transformations.
+```
+
+### **B. Workspace instructions**
+
+These are instructions configured at a workspace level.
+
+They are intended to establish shared development guidance.
+
+For example:
+
+```markdown
+# Company Coding Standards
+
+- Use PySpark for transformation logic.
+- Follow the Bronze-Silver-Gold architecture.
+- Use Unity Catalog fully qualified names.
+- Use approved libraries only.
+- Never hardcode credentials.
+- Include logging and exception handling.
+- Apply data quality checks.
+```
+
+The precise scope and inheritance of these instructions depend on the supported configuration.
+
+## **22. What is AGENTS.md?**
+
+This is another important concept.
+
+Imagine you have a project folder:
+
+```plaintext
+CUSTOMER_PROJECT/
+│
+├── AGENTS.md
+│
+├── notebooks/
+│   ├── bronze.py
+│   ├── silver.py
+│   └── gold.py
+│
+├── scripts/
+│   ├── validation.py
+│   └── transformations.py
+│
+└── README.md
+```
+
+Inside AGENTS.md, you write instructions that explain how an AI coding assistant should work within the project.
+
+Example:
+
+```markdown
+# Project Instructions
+
+## Architecture
+
+Follow Medallion Architecture.
+
+## Bronze
+
+- Ingest source data.
+- Preserve raw records.
+- Add ingestion timestamps.
+
+## Silver
+
+- Remove duplicates.
+- Handle null values.
+- Standardize columns.
+
+## Gold
+
+- Build business aggregations.
+- Create reporting datasets.
+
+## Coding Rules
+
+- Use PySpark.
+- Use snake_case.
+- Never hardcode credentials.
+- Add error handling.
+- Include logging.
+```
+
+The purpose is to provide project-level context to compatible coding agents.
+
+### **AGENTS.md versus custom instructions**
+
+| Custom instructions                              | AGENTS.md                             |
+| ------------------------------------------------ | ------------------------------------- |
+| Configured through supported Genie Code settings | Project-level instruction file        |
+| Can establish user or workspace preferences      | Establishes project-specific guidance |
+| Useful for reusable coding preferences           | Useful for repository-specific rules  |
+| Managed through the relevant settings interface  | Managed as a project file             |
+
+The instructor also mentions `CLAUDE.md`.
+
+That file is commonly used to provide instructions to Claude Code.
+
+Different coding agents support different instruction conventions. Don't assume every agent automatically reads every instruction file. Check the particular agent's supported conventions.
+
+# **PART 13. Skills – Reusable AI capabilities**
+
+## **23. What are Skills?**
+
+This is probably one of the most valuable concepts in the entire masterclass.
+
+Imagine you repeatedly ask Genie Code to perform the same task.
+
+For example:
+
+```plaintext
+Read a PDF.
+Extract the text.
+Identify the tables.
+Convert the data into structured JSON.
+Validate the output.
+Save the result.
+```
+
+You don't want to explain these six steps every time.
+
+Instead, you can create a reusable Skill.
+
+**A Skill is a reusable package of instructions, and potentially supporting scripts and reference files, that teaches an AI agent how to perform a particular type of task.**
+
+Think of a Skill as a reusable operating procedure for your AI assistant.
+
+[【新機能】DatabricksのGenie CodeにAgent Skillsが追加されたので試してみた | DevelopersIO](https://images.openai.com/static-rsc-4/HY-XP3jhYooafe9SWt9nEanGp4gc6dAmrbCmWOjMWC_1xibQl51bFkQqN_pmoXgSfgGeT2pI3wWplvn9ndzngZDgnP1D_eUspMZIndBXNXN6ysw6KsBOihmCb_VN43E4mqoRcOVjPuOS0M7LR_AeoHdrGS1iXUVYpmQmFXsqLjQ?purpose=inline)
+
+[dev.classmethod.jp](https://dev.classmethod.jp/articles/databricks-genie-code-agent-skills/?utm_source=chatgpt.com)
+
+### **23.1 Understanding the Skill folder structure**
+
+The instructor demonstrates something like this:
+
+```plaintext
+.assistant/
+│
+└── skills/
+    │
+    └── pdf_extraction/
+        │
+        ├── SKILL.md
+        │
+        ├── scripts/
+        │   └── extract_pdf.py
+        │
+        └── references/
+            └── pdf_guidelines.md
+```
+
+The key file is `SKILL.md`.
+
+It contains the skill name, description and instructions.
+
+### **23.2 Understanding SKILL.md**
+
+Example:
+
+```markdown
+---
+name: pdf_extraction
+description: Extract text and tables
+from PDF documents and generate structured JSON.
+---
+
+# Instructions
+
+When a user provides a PDF:
+
+1. Identify the PDF file.
+2. Extract the text.
+3. Identify tables.
+4. Preserve the original information.
+5. Convert extracted data into JSON.
+6. Validate the JSON.
+7. Report extraction errors.
+```
+
+Let's understand the structure.
+
+**Frontmatter:**
+
+```yaml
+---
+name: pdf_extraction
+description: Extract text and tables from PDF documents.
+---
+```
+
+This provides the skill's metadata.
+
+The description helps the AI determine when the skill is relevant.
+
+**Instructions:**
+
+```markdown
+# Instructions
+
+1. Read the PDF.
+2. Extract text.
+3. Extract tables.
+4. Validate the output.
+```
+
+This tells the agent how to perform the task.
+
+### **23.3 Why are Skills useful?**
+
+The instructor explains an important concept: progressive disclosure.
+
+Think about it.
+
+Suppose you create 100 skills.
+
+Do you want to load all 100 skills' detailed instructions into every single conversation?
+
+No.
+
+That would consume unnecessary context and tokens.
+
+Instead, a compatible skill system can initially expose lightweight metadata such as names and descriptions.
+
+When the agent determines that a particular skill is relevant, it can load the detailed instructions.
+
+**How a Skill is used**
+
+**Step 1: Skill discovery**
+
+The agent discovers available skill names and descriptions.
+
+**Step 2: Skill selection**
+
+The agent identifies a relevant skill based on the task.
+
+**Step 3: Load instructions**
+
+The agent reads SKILL.md and relevant supporting resources.
+
+**Step 4: Execute task**
+
+The agent follows the skill's instructions and uses available tools.
+
+### **23.4 Practical Data Engineering Skill**
+
+Let's build a much more useful skill for your day-to-day work.
+
+Imagine you repeatedly need to create data quality checks.
+
+Create:
+
+```plaintext
+skills/
+│
+└── dq_validation/
+    └── SKILL.md
+```
+
+Example contents:
+
+```markdown
+---
+name: dq_validation
+description: Create and review data quality checks
+for Databricks Delta tables.
+---
+
+# Data Quality Validation Skill
+
+When asked to validate a table:
+
+1. Identify the fully qualified table name.
+2. Inspect the table schema.
+3. Check total record count.
+4. Check duplicate primary keys.
+5. Check null values in important columns.
+6. Identify invalid business values.
+7. Check date inconsistencies.
+8. Generate a data quality summary.
+
+# Rules
+
+- Never modify source data.
+- Do not delete records.
+- Use PySpark or SQL.
+- Clearly explain every validation query.
+- Report the number of failed records.
+- Suggest corrective actions separately.
+```
+
+Now, whenever you ask Genie Code to validate a Delta table, it can potentially use this skill.
+
+### **23.5 Skills versus Instructions versus MCP**
+
+This is a very common interview question.
+
+| Concept      | What does it do?                                                 |
+| ------------ | ---------------------------------------------------------------- |
+| Instructions | Tell the AI how it should behave                                 |
+| Skills       | Teach the AI how to perform a reusable task                      |
+| MCP          | Provides a standard way to connect to external tools and context |
+| Tools        | Provide executable capabilities                                  |
+
+Let's use a simple analogy:
+
+- Instructions = Company rules.
+- Skills = Standard operating procedures.
+- MCP = Communication protocol.
+- Tools = Actual equipment.
+
+For example:
+
+You create a data quality skill.
+
+It tells the AI how to validate a table.
+
+The skill might instruct the AI to use an MCP-connected external service or an available Databricks tool.
+
+The instructions tell it not to modify production data without approval.
+
+These components work together.
+
+# **PART 14. Integrating External Tools with Genie Code**
+
+## **24. How all the concepts work together**
+
+Let's connect everything we have learned.
+
+Imagine you are developing an AI-powered Data Engineering assistant.
+
+You want it to:
+
+1. Read Databricks pipeline execution history.
+2. Identify failures.
+3. Analyze error messages.
+4. Generate a troubleshooting report.
+5. Send the report to Slack.
+6. Follow your company's coding and security standards.
+
+Which components would you use?
+
+| Requirement                                    | Component                    |
+| ---------------------------------------------- | ---------------------------- |
+| Understand the task                            | LLM                          |
+| Break down the task                            | Harness / Agent              |
+| Access Databricks assets                       | Databricks tools             |
+| Connect to Slack                               | Connector or MCP integration |
+| Follow coding standards                        | Instructions                 |
+| Reuse troubleshooting procedure                | Skill                        |
+| Run the report every morning                   | Schedule                     |
+| Explore alternative troubleshooting approaches | Session fork                 |
+
+This is the actual value of learning the entire ecosystem.
+
+You aren't learning seven unrelated features. You're learning how to combine them to create an AI-powered engineering workflow.
+
+## **25. Practical example: Automated pipeline failure assistant**
+
+Let's design a realistic use case.
+
+## **AI-powered Data Engineering Operations**
+
+**Databricks Jobs and Pipelines**
+
+Pipeline execution history and errors
+
+**Genie Code / AI Agent**
+
+Understands and analyzes failures
+
+**Skill**
+
+Troubleshooting procedure
+
+**Instructions**
+
+Company rules
+
+**MCP / Slack Integration**
+
+Send the troubleshooting report
+
+**Data Engineering Team**
+
+Receives the report
+
+An example output:
+
+```plaintext
+DAILY PIPELINE HEALTH REPORT
+
+Total pipelines: 25
+
+Successful: 22
+Failed: 2
+Running: 1
+
+FAILURE 1
+
+Pipeline: Customer_Ingestion
+Error: JDBC connection timeout
+
+Possible cause:
+Source database was unavailable.
+
+Recommended action:
+Check database connectivity and
+source-system availability.
+
+FAILURE 2
+
+Pipeline: Sales_Transformation
+Error: Schema mismatch
+
+Possible cause:
+New column introduced in source data.
+
+Recommended action:
+Review schema evolution configuration.
+```
+
+Notice that this system is not necessarily fixing the failures automatically.
+
+You could start with read-only monitoring and recommendations, then introduce approved remediation actions separately.
+
+This is how you should think about implementing agentic AI in production.
+
+# **PART 15. Event Hubs and Incremental Data Processing**
+
+The instructor also demonstrates creating a pipeline that reads from Azure Event Hubs.
+
+This is worth understanding because it connects AI-assisted coding with real Data Engineering.
+
+## **26. What is Azure Event Hubs?**
+
+[Getting Started with Azure Event Hubs: Ingesting and Processing Big Data Streams | by Abhimanyubajaj | Medium](https://images.openai.com/static-rsc-4/ciTA_DkX8r4dHt7i_2Coro_paD5nFW6Ik_wuqp4Jb3n-MhOzEdovHN3erhZKQTeVh2DZGyarY-g8fyEWjs8iUAlVA1KlnkbEEZGeEmJ2LROu8HqRAagf1VeGkCJp0wY44ys3d0Dc_MP1X5Z-awIuvrzU7nsPxqn1BFxW9aIOvmU?purpose=inline)
+
+[medium.com](https://medium.com/%40abhimanyubajaj98/getting-started-with-azure-event-hubs-ingesting-and-processing-big-data-streams-228daaf191a1?utm_source=chatgpt.com)
+
+Conceptual architecture of an event streaming service.
+
+Azure Event Hubs is a managed event ingestion service.
+
+It allows applications to send large volumes of events into a central streaming platform.
+
+Imagine an e-commerce application.
+
+Every time a customer places an order, an event is generated:
+
+```json
+{
+  "order_id": 1001,
+  "customer_id": 101,
+  "amount": 5000,
+  "event_type": "ORDER_CREATED"
+}
+```
+
+Thousands of such events can be generated every minute.
+
+Instead of waiting for a CSV file at the end of the day, you can process incoming events continuously or in small batches.
+
+### **26.1 What is the architecture?**
+
+```plaintext
+E-COMMERCE APPLICATION
+          |
+          v
+    AZURE EVENT HUBS
+          |
+          v
+    DATABRICKS SPARK
+          |
+          v
+     BRONZE TABLE
+          |
+          v
+     SILVER TABLE
+          |
+          v
+      GOLD TABLE
+```
+
+### **26.2 What is incremental processing?**
+
+Suppose your source contains:
+
+**First ingestion**
+
+Records received
+
+**1,000**
+
+**Second ingestion**
+
+New records
+
+**500**
+
+Illustrative record volumes, not actual processing benchmarks.
+
+A full reload would process all 1,500 records again.
+
+Incremental processing aims to process only newly available data, subject to the streaming source and checkpoint configuration.
+
+This saves unnecessary processing and improves scalability.
+
+### **26.3 What are Micro-batches?**
+
+Structured Streaming supports a micro-batch execution model.
+
+Instead of processing every event as an independent transaction, Spark groups incoming events into small batches.
+
+For example:
+
+```plaintext
+10:00:00 - 100 events
+10:00:05 - 150 events
+10:00:10 - 200 events
+10:00:15 - 120 events
+```
+
+The system processes these events in successive batches.
+
+A conceptual PySpark example:
+
+```python
+stream_df = (
+    spark.readStream
+    .format("kafka")
+    .option("kafka.bootstrap.servers", "...")
+    .option("subscribe", "orders")
+    .load()
+)
+
+query = (
+    stream_df.writeStream
+    .format("delta")
+    .option(
+        "checkpointLocation",
+        "/checkpoints/orders"
+    )
+    .toTable("demo_catalog.bronze.orders")
+)
+```
+
+This is a Kafka example. Azure Event Hubs has its own connection configuration, commonly using the Kafka-compatible endpoint or its dedicated integration.
+
+### **26.4 What is a Checkpoint?**
+
+This is a very important interview topic.
+
+A checkpoint stores streaming execution progress and relevant state.
+
+Imagine Spark has processed 10,000 events.
+
+Then the cluster restarts.
+
+Without appropriate recovery mechanisms, the system may not know where it left off.
+
+Checkpoints help Spark recover progress and maintain processing state.
+
+They are essential for reliable Structured Streaming workloads.
+
+### **26.5 How Genie Code helps**
+
+You can ask:
+
+```plaintext
+Create an incremental ingestion pipeline
+from Azure Event Hubs.
+
+Requirements:
+
+1. Read streaming events.
+2. Parse JSON payloads.
+3. Create a Bronze streaming table.
+4. Add ingestion timestamps.
+5. Maintain checkpoints.
+6. Handle malformed records.
+7. Create a Silver transformation.
+8. Validate the resulting datasets.
+
+Use secure credential management.
+Do not hardcode connection secrets.
+```
+
+Genie Code can help generate the implementation, but you must provide the connection details, validate the configuration and test the pipeline against your actual Event Hubs environment.
+
+# **PART 16. Genie Code CLI**
+
+## **27. What is CLI?**
+
+CLI stands for Command Line Interface.
+
+Until now, we have discussed using Genie Code inside the Databricks browser workspace.
+
+But many developers prefer working locally.
+
+For example, you might use:
+
+- VS Code.
+- PyCharm.
+- Windows Terminal.
+- PowerShell.
+- Linux Terminal.
+
+You might have a project stored on your laptop:
+
+```plaintext
+customer_project/
+│
+├── notebooks/
+├── scripts/
+├── models/
+├── tests/
+├── requirements.txt
+└── README.md
+```
+
+You want AI assistance without constantly switching to the browser.
+
+This is where a command-line development experience can be useful.
+
+[Use Genie Code - Azure Databricks | Microsoft Learn](https://images.openai.com/static-rsc-4/WOy0u_voqQG_BGE5GqkJ5RQQ62iR6uD8XTbK7nq_5WRaWvD3HhbpW59_kYQaDTQr-ggUk8XvWhY4SSgo4NkGwX2VgUPK1wOAhHZ3Sg606ZVdGjtg7i2r_sKHA8_7B6Qs4Uf9iynJGI_I7zPUr6A0-IAE31nvyjTN6xNI3NDqF14?purpose=inline)
+
+[learn.microsoft.com](https://learn.microsoft.com/en-us/azure/databricks/genie-code/use-genie-code?utm_source=chatgpt.com)
+
+### **27.1 What can a CLI do?**
+
+A CLI allows you to interact with a tool through terminal commands.
+
+For example, a typical CLI workflow might look like:
+
+```powershell
+cd customer_project
+```
+
+Then you start the relevant assistant using its supported CLI command.
+
+You can ask it:
+
+```plaintext
+Analyze this project.
+
+Explain the folder structure.
+
+Identify the ETL pipeline dependencies.
+
+Find possible data quality issues.
+
+Suggest improvements.
+```
+
+The assistant can work with the local project files to the extent supported by its integrations and permissions.
+
+### **27.2 Why would a Data Engineer use CLI?**
+
+Imagine you're working on a dbt project.
+
+```plaintext
+dbt_project/
+│
+├── models/
+│   ├── staging/
+│   ├── intermediate/
+│   └── marts/
+│
+├── macros/
+├── seeds/
+├── tests/
+└── dbt_project.yml
+```
+
+You can use an AI coding assistant to:
+
+- Understand the project.
+- Generate dbt models.
+- Explain macros.
+- Debug SQL.
+- Write tests.
+- Review transformations.
+- Suggest optimizations.
+
+Similarly, in a Databricks project, you can use a suitable CLI development tool to assist with local code and workspace workflows.
+
+### **27.3 Important clarification**
+
+The instructor describes Genie Code CLI as offering similar capabilities to the workspace experience.
+
+However, you should not assume that every browser feature is automatically available in the CLI.
+
+Features such as workspace-specific scheduling, certain customization screens, notebook editing and integrations may have different support.
+
+Also, the exact installation command and CLI availability can change. Use the official [Databricks documentation](https://docs.databricks.com/?utm_source=chatgpt.com) for the current installation instructions rather than copying an old command from a video.
+
+# **PART 17. The complete architecture – Connecting everything**
+
+Now let's put the entire masterclass together.
+
+This is the architecture I want you to remember.
+
+# **Databricks AI Development Ecosystem**
+
+**USER / DATA ENGINEER**
+
+Provides the business requirement
+
+**Genie**
+
+Analytics
+
+**Agents**
+
+Specialized tasks
+
+**Genie Code**
+
+Development
+
+**Harness Engineering**
+
+**LLM**
+
+Reasoning and generation
+
+**Tools**
+
+Execution capabilities
+
+**Instructions**
+
+Behavior and standards
+
+**Skills**
+
+Reusable procedures
+
+**MCP**
+
+External tool connectivity
+
+**Feedback**
+
+Verification and correction
+
+**DATABRICKS EXECUTION ENVIRONMENT**
+
+Notebooks • SQL • Lakeflow • Jobs • Delta Tables
+
+**UNITY CATALOG AND GOVERNANCE**
+
+Permissions • Data access • Governance
+
+One subtle but important point: this is a conceptual architecture, not a literal execution diagram showing that every Genie feature passes through every component in exactly this sequence.
+
+# **PART 18. Unity Catalog – The Governance Layer**
+
+## **28. Why does the instructor repeatedly mention Unity Catalog?**
+
+This is extremely important.
+
+Imagine Genie Code can access your entire Databricks workspace.
+
+Should it be allowed to read every table, modify every pipeline and delete every dataset?
+
+Absolutely not.
+
+This is why governance matters.
+
+Unity Catalog is Databricks' unified governance solution for managing data and AI assets.
+
+It provides capabilities such as:
+
+- Access control.
+- Data discovery.
+- Permissions management.
+- Data lineage.
+- Auditing.
+- Data governance.
+
+### **Example**
+
+Suppose your organization has three users.
+
+| User          | Permission                     |
+| ------------- | ------------------------------ |
+| Data Analyst  | SELECT                         |
+| Data Engineer | SELECT, MODIFY                 |
+| Administrator | Manage permissions and objects |
+
+Consider this table:
+
+```plaintext
+production.gold.customer_revenue
+```
+
+If an analyst asks Genie Code to modify this table, the operation should be restricted if that user doesn't have the necessary permissions.
+
+The AI assistant does not automatically become an administrator simply because it can generate SQL or PySpark code.
+
+### **Important distinction**
+
+Unity Catalog governance and Genie Code execution permissions are related, but not every action is governed exclusively by Unity Catalog.
+
+For example:
+
+- Workspace permissions control access to workspace resources.
+- Unity Catalog controls governed data and AI assets.
+- External services have their own authentication and permissions.
+- Compute and job execution have their own access controls.
+
+**Interview takeaway:** AI-assisted development does not eliminate security and governance requirements.
+
+# **PART 19. What you should remember for Data Engineering interviews**
+
+Here is a consolidated revision sheet of all the concepts covered.
+
+## **29. Important concepts and definitions**
+
+| Concept                        | What you should remember                                             |
+| ------------------------------ | -------------------------------------------------------------------- |
+| Databricks Genie               | Natural language data analytics experience                           |
+| Genie agents                   | Specialized AI agents for domain-specific tasks                      |
+| Genie Code                     | AI-assisted Databricks development                                   |
+| LLM                            | Model that understands and generates language/code                   |
+| Agentic AI                     | AI that can pursue goals through multi-step actions                  |
+| Harness Engineering            | Infrastructure and feedback mechanisms that make AI agents effective |
+| Tools                          | Executable capabilities available to an AI                           |
+| MCP                            | Model Context Protocol                                               |
+| MCP Server                     | Exposes tools and context through MCP                                |
+| Connector                      | Integration with external systems                                    |
+| Skills                         | Reusable task instructions and resources                             |
+| Instructions                   | Persistent behavioral and coding guidelines                          |
+| AGENTS.md                      | Project-level AI agent instructions                                  |
+| Session Forking                | Creating an independent conversation branch                          |
+| CLI                            | Command Line Interface                                               |
+| Lakeflow Declarative Pipelines | Declarative data pipeline framework                                  |
+| Streaming Table                | Table designed for incremental streaming processing                  |
+| Materialized View              | Persisted query result maintained by the pipeline framework          |
+| Checkpoint                     | Stores streaming progress and state for recovery                     |
+| Micro-batch                    | Processing incoming streaming records in small batches               |
+| Unity Catalog                  | Data and AI governance solution                                      |
+
+## **30. Frequently asked interview questions**
+
+Try answering these without looking at the explanations.
+
+**Interview revision cards**
+
+1/10 reviewed
+
+### **01**
+
+**What is Harness Engineering?**
+
+The design of the tools, execution environment, instructions, planning and feedback mechanisms that allow an AI model to perform tasks reliably.
+
+Hide
+
+### **02**
+
+**What is the difference between an LLM and an AI agent?**
+
+Answer
+
+### **03**
+
+**What is MCP?**
+
+Answer
+
+### **04**
+
+**What is the difference between MCP and API?**
+
+Answer
+
+### **05**
+
+**What is a Skill?**
+
+Answer
+
+### **06**
+
+**What is progressive disclosure in Skills?**
+
+Answer
+
+### **07**
+
+**What is session forking?**
+
+Answer
+
+### **08**
+
+**What is the difference between Streaming Tables and Materialized Views?**
+
+Answer
+
+### **09**
+
+**What is a checkpoint in Structured Streaming?**
+
+Answer
+
+### **10**
+
+**Why is Unity Catalog important for Genie Code?**
+
+Answer
+
+Reveal all answers
+
+# **PART 20. My recommended hands-on learning project**
+
+Reading about Genie Code isn't enough. You should actually build something.
+
+I recommend one project that combines almost everything in the masterclass.
+
+## **Project: AI-Powered End-to-End Data Engineering Assistant**
+
+Recommended capstone
+
+[Day 22 – The Architecture of Lakeflow Declarative Pipelines: Orchestrating the Future of Real-Time Data](https://images.openai.com/static-rsc-4/d_kAnzP4rO8h6WdgaYerVWW-AY7Vmo_Vv8AfI-dzIrboo-RL4QGepM68ZL98C3F2Xa2ZfAn-sVVQLDEEECIpQBzMjujCB3CdJqBpSPn-Bd39X0tnhfpxIkltTCO8eOmwp70aMOUZ2A0gZbUOKR5QcQzLuyySQNHfuMoyI4RpXqE?purpose=inline)
+
+[linkedin.com](https://www.linkedin.com/pulse/day-21-architecture-lakeflow-declarative-pipelines-yx4nc/?utm_source=chatgpt.com)
+
+### **Project architecture**
+
+```plaintext
+             SOURCE SYSTEM
+                   |
+                   v
+             BRONZE LAYER
+                   |
+                   v
+             SILVER LAYER
+                   |
+                   v
+              GOLD LAYER
+                   |
+                   v
+             KPI DASHBOARD
+```
+
+Now introduce AI.
+
+```plaintext
+          GENIE CODE
+               |
+       +-------+-------+
+       |       |       |
+   Instructions Skills MCP
+       |       |       |
+       +-------+-------+
+               |
+          HARNESS
+               |
+       +-------+--------+
+       |       |        |
+    Create   Validate  Debug
+    Pipeline  Data     Pipeline
+       |       |        |
+       +-------+--------+
+               |
+        DATABRICKS
+```
+
+### **Phase 1: Build the data engineering foundation**
+
+Create the following datasets:
+
+- Customers.
+- Orders.
+- Products.
+- Order items.
+
+Create three schemas:
+
+```plaintext
+demo_catalog.bronze
+demo_catalog.silver
+demo_catalog.gold
+```
+
+Implement a normal Medallion Architecture pipeline.
+
+### **Phase 2: Use Genie Code to develop the pipeline**
+
+Give Genie Code the following requirement:
+
+```plaintext
+I want to build an end-to-end
+Data Engineering pipeline.
+
+Source:
+Bronze customer and order tables.
+
+Requirements:
+
+1. Read the Bronze tables.
+2. Handle null values.
+3. Remove duplicates.
+4. Validate primary keys.
+5. Apply business transformations.
+6. Join customer and order datasets.
+7. Create Gold customer revenue metrics.
+8. Include data quality checks.
+9. Explain the pipeline architecture.
+10. Validate the resulting datasets.
+
+Do not overwrite existing production assets.
+```
+
+### **Phase 3: Create your own Skill**
+
+Create a reusable skill named:
+
+```plaintext
+data_quality_skill
+```
+
+It should automatically guide the agent through:
+
+- Duplicate checks.
+- Null checks.
+- Primary key validation.
+- Referential integrity.
+- Business rule validation.
+- Data quality reporting.
+
+### **Phase 4: Configure instructions**
+
+Create your project instructions:
+
+```markdown
+# Data Engineering Standards
+
+- Use PySpark.
+- Follow Medallion Architecture.
+- Use Unity Catalog names.
+- Never hardcode credentials.
+- Use meaningful variable names.
+- Include error handling.
+- Add logging.
+- Include data quality checks.
+- Do not modify production tables
+  without explicit approval.
+```
+
+### **Phase 5: Explore MCP**
+
+Connect an approved external service through a supported connector or MCP server.
+
+For example, create a workflow that sends a pipeline failure summary to Slack.
+
+### **Phase 6: Automate monitoring**
+
+Create a recurring task that summarizes:
+
+- Pipeline failures.
+- Execution duration.
+- Failed records.
+- Data quality issues.
+- Suggested corrective actions.
+
+### **Phase 7: Experiment with session forking**
+
+Create two separate conversations:
+
+- Fork A: Optimize your pipeline using a different transformation approach.
+- Fork B: Improve your pipeline's data quality framework.
+
+Compare the solutions.
+
+# **PART 21. Your learning roadmap**
+
+I would study these topics in this order rather than trying to master everything simultaneously.
+
+# **10-day Databricks Genie Code learning plan**
+
+Suggested plan – approximately 1–2 hours daily
+
+## **1**
+
+**Databricks AI ecosystem**
+
+Genie, Genie agents, Genie Code
+
+Day 1
+
+## **2**
+
+**Harness Engineering**
+
+LLMs, tools, planning and feedback loops
+
+Day 2
+
+## **3**
+
+**Genie Code fundamentals**
+
+Workspace, chat, @ references and slash commands
+
+Day 3
+
+## **4**
+
+**AI-assisted development**
+
+Notebook editing, code generation and project exploration
+
+Day 4
+
+## **5**
+
+**Pipeline engineering**
+
+Lakeflow, Medallion Architecture and expectations
+
+Day 5
+
+## **6**
+
+**Automation**
+
+Schedules, Jobs and pipeline monitoring
+
+Day 6
+
+## **7**
+
+**MCP**
+
+Architecture, servers, clients and transports
+
+Day 7
+
+## **8**
+
+**Customization**
+
+Instructions, AGENTS.md and Skills
+
+Day 8
+
+## **9**
+
+**Advanced features**
+
+Session forking, connectors and CLI
+
+Day 9
+
+## **10**
+
+**Capstone**
+
+Build and validate the AI-powered data engineering assistant
+
+Day 10
+
+## **Official resources to study**
+
+These are the resources I recommend keeping bookmarked:
+
+1. [Databricks Documentation](https://docs.databricks.com/?utm_source=chatgpt.com) – Core Databricks features.
+2. [Databricks Agent Development](https://docs.databricks.com/aws/en/generative-ai/agent-framework/?utm_source=chatgpt.com) – Agent development concepts.
+3. [Lakeflow Declarative Pipelines](https://docs.databricks.com/aws/en/ldp/?utm_source=chatgpt.com) – Declarative pipeline development.
+4. [Official MCP Documentation](https://modelcontextprotocol.io/?utm_source=chatgpt.com) – MCP architecture and implementation.
+5. [Databricks CLI and developer documentation](https://docs.databricks.com/?utm_source=chatgpt.com) – Workspace and CLI workflows.
+
+*Product names, interface elements and feature availability evolve. Some terminology in the video is informal or potentially outdated. In particular, Genie Code, Genie, Genie agents and Lakeflow should be understood using their current official documentation rather than treating every statement in the transcript as a product specification.*
+
+# **Final takeaway: What should you actually master?**
+
+If I had to prioritize the entire masterclass, I would divide it into three levels.
+
+Level 1 – Must understand
+
+**Core Data Engineering**
+
+- Databricks Genie Code.
+- Harness Engineering.
+- PySpark and SQL generation.
+- Lakeflow Declarative Pipelines.
+- Medallion Architecture.
+- Unity Catalog.
+
+Level 2 – Should understand
+
+**AI Engineering**
+
+- MCP.
+- AI agents.
+- Skills.
+- Custom instructions.
+- AGENTS.md.
+- Session forking.
+
+Level 3 – Advanced
+
+**Automation and Integration**
+
+- MCP server development.
+- External integrations.
+- Scheduled AI workflows.
+- Genie Code CLI.
+- Automated pipeline monitoring.
+- Agentic troubleshooting.
+
+**My biggest recommendation:** Don't become someone who only knows how to ask Genie Code to generate PySpark code. Become someone who understands how to design, govern, automate and validate AI-powered Data Engineering workflows.
+
+That is the real skill this masterclass is trying to teach.
+
+And one final principle: AI-generated code is a starting point, not proof of correctness. You must still understand Spark execution, data quality, incremental processing, security, idempotency, performance and production deployment.
+
+If you master those fundamentals alongside these AI capabilities, you'll be much better prepared for the modern Databricks Data Engineering ecosystem.

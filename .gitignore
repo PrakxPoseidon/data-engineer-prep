@@ -1,0 +1,9 @@
+DataPrep-*.json
+DataPrep-offline.html
+*.zip
+*.tar
+.env
+.env.*
+.DS_Store
+Thumbs.db
+node_modules/
