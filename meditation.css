@@ -1,0 +1,21 @@
+html.meditating,html.meditating body{overflow:hidden;background:#111d34}
+html.meditating body>:is(aside,header,#page,#shade,dialog){visibility:hidden!important}
+#dailyPractice[hidden],#med-storage[hidden]{display:none!important}
+#dailyPractice{position:fixed;inset:0;z-index:2147483640;overflow:auto;isolation:isolate;display:flex;flex-direction:column;text-align:center;color:#f4f7ff;background:radial-gradient(ellipse at 50% 105%,#d79383 0%,#655275 33%,transparent 69%),linear-gradient(175deg,#0c192f,#263d63 60%,#745a77);font-family:Inter,system-ui,sans-serif}
+#dailyPractice .horizon{position:fixed;bottom:0;left:0;width:100%;height:42vh;z-index:-1;pointer-events:none}
+#dailyPractice .sky{position:fixed;inset:0;opacity:.36;background:radial-gradient(1px 1px at 17px 32px,white,transparent) 0 0/147px 193px,radial-gradient(1.5px 1.5px at 8px 65px,#fff,transparent) 0 0/213px 137px;mask-image:linear-gradient(black,transparent 82%);z-index:-2}
+#dailyPractice .medWrap{width:min(92%,580px);margin:auto;padding:32px 0;display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2vh,22px)}
+#dailyPractice .medLabel{font-size:11px;letter-spacing:3px;color:#bcece8;font-weight:700}
+#dailyPractice #med-date{color:#ced9ec;font-size:14px}
+#dailyPractice h1{font-size:clamp(30px,5.5vh,52px);font-weight:500;letter-spacing:-.045em;line-height:1.15;color:#fff;outline:none;margin:0}
+#dailyPractice .dial{position:relative;display:grid;place-content:center;isolation:isolate;width:clamp(200px,35vh,340px);aspect-ratio:1;margin:10px 0}
+#dailyPractice .dial svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+#dailyPractice .dial:before,#dailyPractice .dial:after{content:'';position:absolute;inset:7%;border-radius:50%;background:radial-gradient(circle at 36% 25%,#a2f9eb66,#709fec30 63%,#c6ebff45);border:1px solid #c8fffb57;box-shadow:0 0 45px #96e7ff30,inset 0 0 30px #a7e5ff33;transform:scale(var(--breath,.72));z-index:-1}
+#dailyPractice .dial:after{inset:12%;background:#1b334c59}
+#med-time{font:500 clamp(44px,7vh,68px)/1.2 Inter,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.055em}
+#med-cue{font-size:16px;letter-spacing:.04em;color:#e0fffa}
+#dailyPractice p{font-size:clamp(15px,2.2vh,19px);max-width:420px;color:#fff;margin:0;line-height:1.55;min-height:3.1em;text-shadow:0 1px 5px #18243f}
+#dailyPractice #med-pause{color:#122b45;background:#d7f8f2;padding:13px 38px;border-radius:30px;font-weight:600;font-size:16px;min-width:142px;justify-content:center}
+#dailyPractice #med-pause:hover{background:white}
+#dailyPractice small{color:#e5edfa;font-size:13px;line-height:1.55}
+@media(prefers-reduced-motion:reduce){#dailyPractice .dial:before,#dailyPractice .dial:after{transform:none}}

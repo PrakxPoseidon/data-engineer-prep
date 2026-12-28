@@ -143,7 +143,7 @@ function showDay(d){
  let entries=state.days[d]||[]
  let labels=entries.map(e=>{
  const [kind,...rest]=e.split('/'),id=rest.join('/')
- if(kind==='brick')return 'Databricks · '+(dbBookData[rest[0]]?.sections[rest[1]]?.[0]||'Chapter');if(kind==='snow')return 'Snowflake · '+(sfBookData[rest[0]]?.sections[rest[1]]?.[0]||'Chapter');if(kind==='sfread'||kind==='sfpass')return (kind==='sfread'?'Snowflake read · ':'Snowflake passed · ')+(sfLessons[id]?.[0]||'Lesson');if(kind==='sql'||kind==='sqlpass')return (kind==='sql'?'SQL read · ':'SQL passed · ')+(sqlTasks[id]?.[0]||'Lesson');if(kind==='plan')return 'Interview plan · Task completed';if(kind==='check')return 'Manual check-in'
+ if(kind==='brick')return 'Databricks · '+(dbBookData[rest[0]]?.sections[rest[1]]?.[0]||'Chapter');if(kind==='snow')return 'Snowflake · '+(sfBookData[rest[0]]?.sections[rest[1]]?.[0]||'Chapter');if(kind==='sfread'||kind==='sfpass')return (kind==='sfread'?'Snowflake read · ':'Snowflake passed · ')+(sfLessons[id]?.[0]||'Lesson');if(kind==='sql'||kind==='sqlpass')return (kind==='sql'?'SQL read · ':'SQL passed · ')+(sqlTasks[id]?.[0]||'Lesson');if(kind==='plan')return 'Interview plan · Task completed';if(kind==='meditation')return 'Daily meditation · 10 minutes';if(kind==='check')return 'Manual check-in'
  if(kind==='learn'||kind==='review')return (kind==='learn'?'Completed':'Reviewed')+' · '+(get(id)?.a[0]||'Lesson')
  if(kind==='lab')return 'Passed · '+(problems[id]?.[0]||'Lab')
  if(kind==='case')return 'Attempted · '+(cases[id]?.[1]||'Challenge')
