@@ -1,6 +1,8 @@
 /* A private, per-calendar-day practice. Count only visible, unpaused time.
    Each tab advances its own baseline. Merge by maximum, never by addition. */
 const dailyPractice=(()=>{
+ const meditationEnabled=false
+ if(!meditationEnabled)return {required:()=>false}
  const duration=600000, prefix='dataprep-meditation-v1:'
  let stamp='',elapsed=0,last=null,paused=false,locked=false,lastWrite=0,canSave=true
  const root=document.getElementById('dailyPractice')
