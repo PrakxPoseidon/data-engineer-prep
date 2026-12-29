@@ -33,7 +33,7 @@ function lesson(l){
  <section class="box tryIt"><h2 class="row">${I('target')}Your turn</h2><p>${esc(task)}</p>
  <label for="attempt">Your approach</label>
  <textarea id="attempt" maxlength="5000" placeholder="What would you do first? Write a solution or sketch the steps here." oninput="saveAttempt(this.value)">${esc(state.attempts[id]||'')}</textarea>
- <small>Saved locally · Compare your answer below.</small>
+ <small>Saved · Compare your answer below.</small>
  <details><summary>See a solution</summary>${solutionHtml(solution)}<h3>How to check it</h3><p>${esc(check)}</p></details></section>
  <section class="box"><h3>Interview question</h3><p>${esc(a[4])}</p><details><summary>Show answer</summary><p>${esc(a[5])}</p></details></section>
  <p><a class="accent" target="_blank" rel="noopener" href="${a[6]}">${I('file-text')}Read the reference</a></p>

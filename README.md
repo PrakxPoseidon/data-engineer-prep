@@ -10,11 +10,15 @@ From this directory, run the following command with Python 3 installed.
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [DataPrep](http://127.0.0.1:8000/). The app uses static HTML, CSS, JavaScript and web workers. No package installation, backend or build step is required. Use an HTTP server for the coding labs.
+Open [DataPrep](http://127.0.0.1:8000/). The app uses static HTML, CSS, JavaScript and web workers. The hosted edition connects to Supabase for authentication and JSON progress storage. No local build step is required. Use an HTTP server for the coding labs.
 
 ## Study data
 
-Progress, notes and plans stay in browser storage for the current site address. Switching to a new address or browser starts a separate profile. Use **My notebook → Backup & offline** to transfer a backup. Restoring a backup replaces the destination profile. Keep backup files private.
+The online edition uses Supabase Auth and a private JSON snapshot scoped to the authenticated user. Create a DataPrep account with your project team email. Confirm your email and return to the study site to sign in. The default Supabase mailer supports team emails only. Configure custom SMTP and the public Site URL in Supabase Auth before opening registration to others.
+
+Use **My account → Import previous browser progress** once on the original device to transfer earlier data. This replaces the cloud copy. Keep an extra JSON backup before importing. Wait for **Synced** before leaving. An offline HTML download keeps separate local data.
+
+The published key in account.js is a browser publishable key. Never put a secret or service-role key in this repository. Use a separate Supabase project and the database migration in supabase/ for independent deployments.
 
 ## Project layout
 

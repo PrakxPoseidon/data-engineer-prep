@@ -1,11 +1,12 @@
-const key='dataprep1'
+const key=account.enabled?'dataprep-cloud-unused':'dataprep1'
 function defaults(){return {fieldDone:[],recentPages:[],bookPins:[],readSize:100,brickNotes:{},brickRead:[],snowNotes:{},snowRead:[],sfRead:[],sfPassed:[],sfNotes:{},sqlRead:[],sqlPassed:[],sqlDrafts:{},plans:[],attempts:{},done:[],saved:[],view:'grid',days:{},reviews:{},solved:[],wins:[],notes:{},drafts:{},rounds:[]}}
 let memoryOnly=false
 function loadState(){
  try{return Object.assign(defaults(),JSON.parse(localStorage.getItem(key)||'{}'))}catch{memoryOnly=true;return defaults()}
 }
-const state=loadState()
+const state=account.enabled?defaults():loadState()
 function save(){
+ if(account.enabled){account.queue();warn();return}
  try{localStorage.setItem(key,JSON.stringify(state));memoryOnly=false}catch{memoryOnly=true}
  warn()
 }
@@ -96,7 +97,7 @@ function note(l){return '<label for="note"><strong>My notes</strong></label><tex
 function storeNote(v){let id=location.hash.slice(1);if(v.trim())state.notes[id]=v;else delete state.notes[id];save()}
 function progressPage(){
  let notes=lessons.filter(l=>state.notes[l.id]),stats=[[state.done.length+' / '+lessons.length,'Sections'],[state.solved.length+' / '+problems.length,'Lab problems'],[state.wins.length+' / '+cases.length,'Scenarios'],[due().length,'Cards due']]
- return '<h1>My progress</h1>'+btn('readiness','Interview readiness','','btn')+' '+btn('notebook','My notebook','','btn')+heatCalendar()+'<p>Saved on this browser. Back up your progress before switching devices or clearing site data.</p>'+sqlPromo()+sfPromo()+dbPromo()+'<div class="metrics">'+stats.map(([n,t])=>'<div class="box"><strong>'+n+'</strong>'+t+'</div>').join('')+'</div><div class="welcome">'+checkPanel()+'<div class="box activity"><div class="spread"><h3>Last 28 days</h3><span class="muted">Best streak · '+best()+(best()===1?' day':' days')+'</span></div><div class="heat">'+Array.from({length:28},(_,i)=>{let d=day(i-27),n=state.days[d]?.length||0;return '<button onclick="showDay(this.value)" value="'+d+'" class="level'+Math.min(n,3)+'" title="'+pretty(d)+' · '+(n?'Checked in':'No check-in')+'">'+Number(d.slice(8))+'</button>'}).join('')+'</div><small>'+Object.keys(state.days).length+(Object.keys(state.days).length===1?' check-in':' check-ins')+' · Select a date for details.</small><div aria-live="polite" id="dayinfo"></div></div></div><p>Check in once per local day. Completing a lesson, trying a challenge, reviewing a card or passing a lab also checks you in.</p><h2>Learning paths</h2><div class="tracks">'+topics.map(t=>'<a class="box" href="#'+t+'"><span class="row">'+logo(t)+label(t)+'</span>'+progress(t)+'</a>').join('')+'</div><div class="spread section"><h2>Mock interviews</h2>'+btn('mock','New round','','btn')+'</div>'+(state.rounds.length?state.rounds.slice(-8).reverse().map(r=>'<div class="box spread">'+esc(r.date)+' · '+esc(r.topic)+'<strong>'+r.score+' / 5</strong></div>').join(''):'<p>Finish a five-question round to see your self-assessment here.</p>')+(notes.length?'<h2>My notes</h2>'+rows(notes,true):'')+'<div class="box" id="backup"><h2>Progress backup</h2><p>Download a JSON file with your history, interview plans, job descriptions, answers, bookmarks, notes and code drafts. Keep it private. Restoring a backup replaces the progress on this browser.</p><div class="row wrap"><button class="btn primary" onclick="backup()">Download backup</button><label class="btn">Restore backup<input type="file" accept=".json" hidden onchange="restore(this)"></label></div><p id="restoreStatus" role="status"></p></div>'
+ return '<h1>My progress</h1>'+btn('readiness','Interview readiness','','btn')+' '+btn('notebook','My notebook','','btn')+heatCalendar()+'<p>Check your account for sync status. Download a backup to keep an extra copy.</p>'+sqlPromo()+sfPromo()+dbPromo()+'<div class="metrics">'+stats.map(([n,t])=>'<div class="box"><strong>'+n+'</strong>'+t+'</div>').join('')+'</div><div class="welcome">'+checkPanel()+'<div class="box activity"><div class="spread"><h3>Last 28 days</h3><span class="muted">Best streak · '+best()+(best()===1?' day':' days')+'</span></div><div class="heat">'+Array.from({length:28},(_,i)=>{let d=day(i-27),n=state.days[d]?.length||0;return '<button onclick="showDay(this.value)" value="'+d+'" class="level'+Math.min(n,3)+'" title="'+pretty(d)+' · '+(n?'Checked in':'No check-in')+'">'+Number(d.slice(8))+'</button>'}).join('')+'</div><small>'+Object.keys(state.days).length+(Object.keys(state.days).length===1?' check-in':' check-ins')+' · Select a date for details.</small><div aria-live="polite" id="dayinfo"></div></div></div><p>Check in once per local day. Completing a lesson, trying a challenge, reviewing a card or passing a lab also checks you in.</p><h2>Learning paths</h2><div class="tracks">'+topics.map(t=>'<a class="box" href="#'+t+'"><span class="row">'+logo(t)+label(t)+'</span>'+progress(t)+'</a>').join('')+'</div><div class="spread section"><h2>Mock interviews</h2>'+btn('mock','New round','','btn')+'</div>'+(state.rounds.length?state.rounds.slice(-8).reverse().map(r=>'<div class="box spread">'+esc(r.date)+' · '+esc(r.topic)+'<strong>'+r.score+' / 5</strong></div>').join(''):'<p>Finish a five-question round to see your self-assessment here.</p>')+(notes.length?'<h2>My notes</h2>'+rows(notes,true):'')+'<div class="box" id="backup"><h2>Progress backup</h2><p>Download a JSON file with your history, interview plans, job descriptions, answers, bookmarks, notes and code drafts. Keep it private. Restoring a backup replaces the progress on this browser.</p><div class="row wrap"><button class="btn primary" onclick="backup()">Download backup</button><label class="btn">Restore backup<input type="file" accept=".json" hidden onchange="restore(this)"></label></div><p id="restoreStatus" role="status"></p></div>'
 }
 function backup(){
  const a=document.createElement('a')
@@ -132,7 +133,7 @@ restoreWorkspace(v,s);restoreEvidence(v,s,valid);restoreSenior(v,s);restoreNoteb
 async function restore(input){
  let file=input.files[0];if(!file)return
  try{if(file.size>20000000)throw Error();let s=validate(JSON.parse(await file.text()))
- if(confirm('Replace local progress with this backup of '+s.done.length+' completed lessons?')){localStorage.setItem(key,JSON.stringify(s));location.reload()}
+ if(confirm('Replace current progress, including synced account data when signed in, with this backup of '+s.done.length+' completed lessons?')){if(account.enabled)return account.restoreCloud(s);localStorage.setItem(key,JSON.stringify(s));location.reload()}
  }catch{$('#restoreStatus').textContent='Could not restore this backup. Check the file and available browser storage. Your current progress is unchanged.'}finally{input.value=''}
 }
 let viewedDay=day()
@@ -152,7 +153,7 @@ function showDay(d){
  $('#dayinfo').innerHTML='<strong>'+pretty(d)+'</strong><br>'+(labels.length?labels.map(esc).join('<br>'):'No activity recorded.')
 }
 window.addEventListener('storage',e=>{
- if(e.key!==key||!e.newValue)return
+ if(account.enabled||e.key!==key||!e.newValue)return
  Object.assign(state,loadState())
  if(['','#home','#review','#progress','#saved'].includes(location.hash))render(false)
 })

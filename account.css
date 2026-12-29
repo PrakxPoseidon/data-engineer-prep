@@ -1,0 +1,21 @@
+#accountGate[hidden],#cloudNotice[hidden]{display:none!important}
+body.signingIn>:not(#accountGate):not(script){display:none!important}
+#accountGate{position:fixed;inset:0;display:grid;place-items:center;padding:24px;overflow:auto;background:radial-gradient(circle at 12% 10%,#ebe6ff,#f4f6fc 60%);color:#20243c;z-index:2147483643}
+.authFrame{display:grid;grid-template-columns:1fr 1.05fr;width:min(900px,100%);background:#fff;border-radius:24px;box-shadow:0 30px 80px #30336b22;overflow:hidden}
+.authIntro,.authBox{padding:clamp(26px,4vw,54px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.authIntro{background:linear-gradient(150deg,#161e42ef,#463986b5),url(summit.svg) center bottom/cover;color:white;min-height:480px}
+.authIntro h1{font-size:clamp(32px,4vw,48px);line-height:1.1;letter-spacing:-.04em;color:white;margin:54px 0 12px}
+.authIntro p{color:#ebeafd;line-height:1.65}
+.authBox{background:white;max-width:520px;width:100%}
+.authBox h2{font-size:30px;margin:10px 0 18px;color:#24253c}
+.authBox small{font-weight:700;color:#6545c9;letter-spacing:.13em}
+.authBox form,.authBox label,.authBox input,.authBox form button{width:100%;display:block}
+.authBox label{font-size:14px;font-weight:600;margin-bottom:16px}
+.authBox input{font-weight:400;border-radius:10px;border:1px solid #c5c7de;padding:13px;margin-top:8px;background:#fff;color:#20243c}
+.authBox .primary{background:#6341d5;color:white;padding:14px}
+.authBox .accent{color:#6241c9}
+.authBox p{font-size:14px;line-height:1.5;color:#5c627a}
+#authInfo{color:#953844}
+#cloudNotice{display:block;padding:12px;background:#ffe2a8;color:#4a3400;text-align:center}
+#cloudBadge{color:var(--p);font-size:13px;white-space:nowrap}
+@media(max-width:700px){.authFrame{grid-template-columns:1fr}.authIntro{min-height:auto;padding:22px}.authIntro h1{font-size:25px;margin:12px 0 0}.authIntro p{display:none}#accountGate{padding:12px}.authBox{max-width:none}#cloudBadge{font-size:11px}}

@@ -11,11 +11,11 @@ const drills=simRaw.flatMap((data,t)=>data.split('\n').flatMap(line=>{
  return items.map(item=>{const [signal,fix]=item.split(':');return {t,area,signal,fix}})
 }))
 let simMode=0
-function simScores(){if(state.simHistory)return state.simHistory;try{return JSON.parse(localStorage.getItem('incidentScores1'))||{}}catch{return {}}}
+function simScores(){if(account.enabled)return state.simHistory||{};if(state.simHistory)return state.simHistory;try{return JSON.parse(localStorage.getItem('incidentScores1'))||{}}catch{return {}}}
 function simAnswer(i,j){
  let scores=simScores()
  scores[i]=i===j?1:-1;state.simHistory=scores;evidence('incident/'+i,i===j);record('incident/'+i)
- try{localStorage.setItem('incidentScores1',JSON.stringify(scores))}catch{}
+ if(!account.enabled)try{localStorage.setItem('incidentScores1',JSON.stringify(scores))}catch{}
  document.querySelector('#decision').innerHTML='<div class="box"><h2>'+(i===j?'Good call':'Review the response')+'</h2>'+(i===j?'':'<p>Your choice addresses a different signal — '+drills[j].signal+'.</p>')+'<strong>'+drills[i].fix+'</strong><p>Key evidence — '+drills[i].signal+'.</p><p>Before closing, '+simChecks[~~(i/5)]+'.</p><a class="btn primary" href="#incidents/'+(i%50===49?drills[i].t:drills[i].t+'/'+(i+1))+'">'+(i%50===49?'Return to tool':'Next incident →')+'</a> <button class="btn" onclick="render(false)">Retry</button></div>'
 }
 function simulator(r){
@@ -28,7 +28,7 @@ function simulator(r){
  options.sort(()=>Math.random()-.5);options=options.slice(0,2);options.splice(Math.floor(Math.random()*3),0,i)
  return title+'<a href="#incidents/'+t+'">← '+simTools[t]+' incidents</a><div class="box"><strong>ON CALL · '+(i%50+1)+' / 50 · '+d.area+'</strong><h2>'+d.signal+'</h2><p>'+simImpact[t]+' What action best addresses this signal?</p></div><div id="decision">'+options.map((j,k)=>'<button class="box" onclick="simAnswer('+i+','+j+')">'+('ABC'[k])+'　'+drills[j].fix+'</button>').join('')+'</div></div>'
  }
- return title+'<p>250 simulated incidents · Choose a response and verify recovery. Scores stay in this browser.</p><div class="simTabs">'+simTools.map((v,k)=>'<a class="box" aria-pressed="'+(t===k)+'" href="#incidents/'+k+'">'+v+'<br>'+count(k)+' / 50 solved</a>').join('')+'</div><h2>'+simTools[t]+'</h2>'+['All','Untried','Review missed'].map((x,k)=>'<button class="btn" aria-pressed="'+(k===simMode)+'" onclick="simMode='+k+';render(false)">'+x+'</button>').join(' ')+(drills.map((d,n)=>d.t===t&&(!simMode||(simMode===1?!s[n]:s[n]===-1))?'<a class="box" href="#incidents/'+t+'/'+n+'"><small>'+String(n%50+1).padStart(2,'0')+' · '+d.area+' · '+(s[n]===1?'✓ Solved':s[n]?'Review':'New')+'</small><br>'+d.signal+' →</a>':'').join('')||'<p>No matching incidents. Choose All to practise again.</p>')+'</div>'
+ return title+'<p>250 simulated incidents · Choose a response and verify recovery. Scores are included in your progress.</p><div class="simTabs">'+simTools.map((v,k)=>'<a class="box" aria-pressed="'+(t===k)+'" href="#incidents/'+k+'">'+v+'<br>'+count(k)+' / 50 solved</a>').join('')+'</div><h2>'+simTools[t]+'</h2>'+['All','Untried','Review missed'].map((x,k)=>'<button class="btn" aria-pressed="'+(k===simMode)+'" onclick="simMode='+k+';render(false)">'+x+'</button>').join(' ')+(drills.map((d,n)=>d.t===t&&(!simMode||(simMode===1?!s[n]:s[n]===-1))?'<a class="box" href="#incidents/'+t+'/'+n+'"><small>'+String(n%50+1).padStart(2,'0')+' · '+d.area+' · '+(s[n]===1?'✓ Solved':s[n]?'Review':'New')+'</small><br>'+d.signal+' →</a>':'').join('')||'<p>No matching incidents. Choose All to practise again.</p>')+'</div>'
 }
 const simImpact=['The lakehouse team is investigating a production alert.','Finance needs reliable warehouse reports before close.','The analytics team is preparing a production release.','The morning delivery is at risk.','The orders platform depends on this event stream.']
 

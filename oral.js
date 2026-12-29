@@ -117,11 +117,11 @@ function oralSet(p){
  return [...new Set([...ids,...(t==="Agentic"?rankStudy(t,p.jd):of(t)).map(x=>x.id)])].slice(0,3)
  })
 }
-function oralMarks(p){if(state.oralHistory?.[p.id])return state.oralHistory[p.id];try{return JSON.parse(localStorage.getItem('oral-'+p.id))||{}}catch{return {}}}
+function oralMarks(p){if(account.enabled)return state.oralHistory?.[p.id]||{};if(state.oralHistory?.[p.id])return state.oralHistory[p.id];try{return JSON.parse(localStorage.getItem('oral-'+p.id))||{}}catch{return {}}}
 function readiness(p){
  let ids=oralSet(p),score=oralMarks(p),ready=ids.filter(i=>score[i]===2),seen=ids.filter(i=>score[i]!=null)
  let next=ids.find(i=>score[i]==null)||ids.find(i=>score[i]<2)||ids[0]
- return '<section class="box"><h2>Interview readiness</h2><p>'+ready.length+' of '+ids.length+' confident · '+seen.length+' attempted</p><progress style="width:100%" max="'+ids.length+'" value="'+ready.length+'"></progress><p>Three oral questions per selected skill, starting with scheduled lessons. Self-rated separately from your study checklist. Saved in this browser.</p>'+p.chosen.map(t=>{
+ return '<section class="box"><h2>Interview readiness</h2><p>'+ready.length+' of '+ids.length+' confident · '+seen.length+' attempted</p><progress style="width:100%" max="'+ids.length+'" value="'+ready.length+'"></progress><p>Three oral questions per selected skill, starting with scheduled lessons. Self-rated separately from your study checklist. Included in your study progress.</p>'+p.chosen.map(t=>{
  let set=ids.filter(i=>studyItem(i).t===t),weak=set.find(i=>score[i]<2)
  return '<p><a href="#oral/'+p.id+'/'+ids.indexOf(weak||set.find(i=>score[i]==null)||set[0])+'">'+planLabel(t)+' · '+set.filter(i=>score[i]===2).length+'/3</a>'+(weak?' · '+btn(weak,'Review '+esc(studyItem(weak).a[0]),'','plain'):'')+'</p>'
  }).join('')+'<a class="btn primary" href="#oral/'+p.id+'/'+ids.indexOf(next)+'">'+(seen.length===ids.length?'Reassess':'Start or continue assessment')+'</a></section>'
@@ -137,7 +137,7 @@ function assess(r){
 function oralRate(k){
  let [,id,n]=wsRoute().split('/'),p=planBy(id),ids=oralSet(p),s=oralMarks(p)
  s[ids[+n]]=k;state.oralHistory??={};state.oralHistory[id]=s;record("oral/"+id+"/"+n)
- try{localStorage.setItem('oral-'+id,JSON.stringify(s))}catch{return alert('Storage unavailable')}
+ if(!account.enabled)try{localStorage.setItem('oral-'+id,JSON.stringify(s))}catch{return alert('Storage unavailable')}
  let next=ids.findIndex(i=>s[i]==null)
  location.hash=next<0?'planner/'+id:'oral/'+id+'/'+next
 }

@@ -6,15 +6,17 @@ const dailyPractice=(()=>{
  const root=document.getElementById('dailyPractice')
  if(!root)return {required:()=>false}
  const item=id=>document.getElementById('med-'+id)
+ function storageKey(){return prefix+(account.enabled?account.userId+':':'')+stamp}
  function read(){
+   if(account.enabled&&state.days[stamp]?.includes('meditation'))return duration
    try{
-     const value=Number(localStorage.getItem(prefix+stamp))
+     const value=Number(localStorage.getItem(storageKey()))
      return Number.isFinite(value)&&value>=0&&value<=duration?value:0
    }catch{canSave=false;return 0}
  }
  function persist(){
    elapsed=Math.max(elapsed,read())
-   try{localStorage.setItem(prefix+stamp,String(elapsed));canSave=true}catch{canSave=false}
+   try{localStorage.setItem(storageKey(),String(elapsed));canSave=true}catch{canSave=false}
    lastWrite=elapsed
  }
  function lock(on){
@@ -52,6 +54,7 @@ const dailyPractice=(()=>{
    item('storage').hidden=canSave
  }
  function tick(flush=false){
+   if(!account.ready)return
    const now=performance.now(),today=day()
    if(today!==stamp){
      stamp=today;paused=false;elapsed=read();lastWrite=elapsed;last=null
@@ -61,6 +64,7 @@ const dailyPractice=(()=>{
      }
    }
    if(!locked)return
+   if(account.enabled&&state.days[stamp]?.includes("meditation"))elapsed=duration
    if(last!==null)elapsed=Math.min(duration,elapsed+Math.max(0,Math.min(1500,now-last)))
    last=paused||document.hidden?null:now
    if(flush||elapsed-lastWrite>=1000||elapsed>=duration)persist()
@@ -90,7 +94,7 @@ const dailyPractice=(()=>{
  window.addEventListener('pagehide',()=>{tick(true);last=null})
  window.addEventListener('pageshow',()=>{last=null;update()})
  window.addEventListener('storage',e=>{
-   if(locked&&e.key===prefix+stamp){
+   if(locked&&e.key===storageKey()){
      tick()
      if(locked){elapsed=Math.max(elapsed,read());lastWrite=elapsed;tick()}
    }
